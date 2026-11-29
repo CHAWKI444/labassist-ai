@@ -764,6 +764,9 @@ passe robuste, `EMAIL_BACKEND=smtp` et placez l'API derrière un reverse proxy H
 
 - [docs/architecture.md](docs/architecture.md) — orchestrateur, modes, règles de sécurité, RAG / CAG / MAG, LabVision,
   modèle de données et matrice des droits.
+- [docs/BIG_DATA_ARCHITECTURE.md](docs/BIG_DATA_ARCHITECTURE.md) — module Big Data (Pandas / Spark / Parquet / Kafka).
+- [docs/BIG_DATA_SETUP.md](docs/BIG_DATA_SETUP.md) — installation optionnelle Spark/Kafka sur Windows.
+- [docs/BIG_DATA_TESTING.md](docs/BIG_DATA_TESTING.md) — scénarios de test Big Data.
 - [.env.example](.env.example) — liste commentée de toutes les variables de configuration.
 - Documentation interactive de l'API : <http://127.0.0.1:8000/docs> (backend démarré).
 

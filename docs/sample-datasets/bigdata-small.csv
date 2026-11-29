@@ -1,0 +1,501 @@
+sample_id,collected_at,analyte,value,unit,instrument,operator_note
+S10000,2026-03-01T00:00:00Z,glucose_mmol_l,,mmol_l,Cobas-8000,routine run
+S10001,2026-03-02T01:00:00Z,creatinine_umol_l,77.406,umol_l,Architect-ci8200,repeat requested
+S10002,2026-03-03T02:00:00Z,sodium_mmol_l,139.666,mmol_l,AU5800,good specimen
+S10003,2026-03-04T03:00:00Z,potassium_mmol_l,4.481,mmol_l,Cobas-8000,possible hemolysis
+S10004,2026-03-05T04:00:00Z,glucose_mmol_l,5.347,mmol_l,Architect-ci8200,normal appearance
+S10005,2026-03-06T05:00:00Z,creatinine_umol_l,57.54,umol_l,AU5800,invalid barcode
+S10006,2026-03-07T06:00:00Z,sodium_mmol_l,140.997,mmol_l,Cobas-8000,
+S10007,2026-03-08T07:00:00Z,potassium_mmol_l,4.093,mmol_l,Architect-ci8200,NA
+S10008,2026-03-09T08:00:00Z,glucose_mmol_l,5.24,mmol_l,AU5800,routine run
+S10009,2026-03-10T09:00:00Z,creatinine_umol_l,81.738,umol_l,Cobas-8000,repeat requested
+S10010,2026-03-11T10:00:00Z,sodium_mmol_l,140.697,mmol_l,Architect-ci8200,good specimen
+S10011,2026-03-12T11:00:00Z,potassium_mmol_l,4.665,mmol_l,AU5800,possible hemolysis
+S10012,2026-03-13T12:00:00Z,glucose_mmol_l,6.288,mmol_l,Cobas-8000,normal appearance
+S10013,2026-03-14T13:00:00Z,creatinine_umol_l,81.658,umol_l,Architect-ci8200,invalid barcode
+S10014,2026-03-15T14:00:00Z,sodium_mmol_l,137.785,mmol_l,AU5800,
+S10015,2026-03-16T15:00:00Z,potassium_mmol_l,3.794,mmol_l,Cobas-8000,NA
+S10016,2026-03-17T16:00:00Z,glucose_mmol_l,5.796,mmol_l,Architect-ci8200,routine run
+S10017,2026-03-18T17:00:00Z,creatinine_umol_l,99.666,umol_l,AU5800,repeat requested
+S10018,2026-03-19T18:00:00Z,sodium_mmol_l,140.125,mmol_l,Cobas-8000,good specimen
+S10019,2026-03-20T19:00:00Z,potassium_mmol_l,4.157,mmol_l,Architect-ci8200,possible hemolysis
+S10020,2026-03-21T20:00:00Z,glucose_mmol_l,6.138,mmol_l,AU5800,normal appearance
+S10021,2026-03-22T21:00:00Z,creatinine_umol_l,58.197,umol_l,Cobas-8000,invalid barcode
+S10022,2026-03-23T22:00:00Z,sodium_mmol_l,139.063,mmol_l,Architect-ci8200,
+S10023,2026-03-24T23:00:00Z,potassium_mmol_l,4.396,mmol_l,AU5800,NA
+S10024,2026-03-25T00:00:00Z,glucose_mmol_l,6.548,mmol_l,Cobas-8000,routine run
+S10025,2026-03-26T01:00:00Z,creatinine_umol_l,76.391,umol_l,Architect-ci8200,repeat requested
+S10026,2026-03-27T02:00:00Z,sodium_mmol_l,141.13,mmol_l,AU5800,good specimen
+S10027,2026-03-28T03:00:00Z,potassium_mmol_l,4.299,mmol_l,Cobas-8000,possible hemolysis
+S10028,2026-03-01T04:00:00Z,glucose_mmol_l,6.439,mmol_l,Architect-ci8200,normal appearance
+S10029,2026-03-02T05:00:00Z,creatinine_umol_l,63.302,umol_l,AU5800,invalid barcode
+S10030,2026-03-03T06:00:00Z,sodium_mmol_l,141.705,mmol_l,Cobas-8000,
+S10031,2026-03-04T07:00:00Z,potassium_mmol_l,3.594,mmol_l,Architect-ci8200,NA
+S10032,2026-03-05T08:00:00Z,glucose_mmol_l,2.356,mmol_l,AU5800,routine run
+S10033,2026-03-06T09:00:00Z,creatinine_umol_l,70.897,umol_l,Cobas-8000,repeat requested
+S10034,2026-03-07T10:00:00Z,sodium_mmol_l,137.253,mmol_l,Architect-ci8200,good specimen
+S10035,2026-03-08T11:00:00Z,potassium_mmol_l,4.55,mmol_l,AU5800,possible hemolysis
+S10036,2026-03-09T12:00:00Z,glucose_mmol_l,6.297,mmol_l,Cobas-8000,normal appearance
+S10037,2026-03-10T13:00:00Z,creatinine_umol_l,61.714,umol_l,Architect-ci8200,invalid barcode
+S10038,2026-03-11T14:00:00Z,sodium_mmol_l,142.542,mmol_l,AU5800,
+S10039,2026-03-12T15:00:00Z,potassium_mmol_l,3.799,mmol_l,Cobas-8000,NA
+S10040,2026-03-13T16:00:00Z,glucose_mmol_l,5.397,mmol_l,Architect-ci8200,routine run
+S10041,2026-03-14T17:00:00Z,creatinine_umol_l,75.592,umol_l,AU5800,repeat requested
+S10042,2026-03-15T18:00:00Z,sodium_mmol_l,140.343,mmol_l,Cobas-8000,good specimen
+S10043,2026-03-16T19:00:00Z,potassium_mmol_l,4.527,mmol_l,Architect-ci8200,possible hemolysis
+S10044,2026-03-17T20:00:00Z,glucose_mmol_l,6.266,mmol_l,AU5800,normal appearance
+S10045,2026-03-18T21:00:00Z,creatinine_umol_l,85.248,umol_l,Cobas-8000,invalid barcode
+S10046,2026-03-19T22:00:00Z,sodium_mmol_l,141.95,mmol_l,Architect-ci8200,
+S10047,2026-03-20T23:00:00Z,potassium_mmol_l,4.391,mmol_l,AU5800,NA
+S10048,2026-03-21T00:00:00Z,glucose_mmol_l,4.748,mmol_l,Cobas-8000,routine run
+S10049,2026-03-22T01:00:00Z,creatinine_umol_l,69.239,umol_l,Architect-ci8200,repeat requested
+S10050,2026-03-23T02:00:00Z,sodium_mmol_l,138.59,mmol_l,AU5800,good specimen
+S10051,2026-03-24T03:00:00Z,potassium_mmol_l,4.4,mmol_l,Cobas-8000,possible hemolysis
+S10052,2026-03-25T04:00:00Z,glucose_mmol_l,5.2,mmol_l,Architect-ci8200,normal appearance
+S10053,2026-03-26T05:00:00Z,creatinine_umol_l,115.036,umol_l,AU5800,invalid barcode
+S10054,2026-03-27T06:00:00Z,sodium_mmol_l,137.542,mmol_l,Cobas-8000,
+S10055,2026-03-28T07:00:00Z,potassium_mmol_l,3.76,mmol_l,Architect-ci8200,NA
+S10056,2026-03-01T08:00:00Z,glucose_mmol_l,6.422,mmol_l,AU5800,routine run
+S10057,2026-03-02T09:00:00Z,creatinine_umol_l,101.328,umol_l,Cobas-8000,repeat requested
+S10058,2026-03-03T10:00:00Z,sodium_mmol_l,141.517,mmol_l,Architect-ci8200,good specimen
+S10059,2026-03-04T11:00:00Z,potassium_mmol_l,4.534,mmol_l,AU5800,possible hemolysis
+S10060,2026-03-05T12:00:00Z,glucose_mmol_l,7.212,mmol_l,Cobas-8000,normal appearance
+S10061,2026-03-06T13:00:00Z,creatinine_umol_l,78.59,umol_l,Architect-ci8200,invalid barcode
+S10062,2026-03-07T14:00:00Z,sodium_mmol_l,135.731,mmol_l,AU5800,
+S10063,2026-03-08T15:00:00Z,potassium_mmol_l,3.987,mmol_l,Cobas-8000,NA
+S10064,2026-03-09T16:00:00Z,glucose_mmol_l,6.643,mmol_l,Architect-ci8200,routine run
+S10065,2026-03-10T17:00:00Z,creatinine_umol_l,58.345,umol_l,AU5800,repeat requested
+S10066,2026-03-11T18:00:00Z,sodium_mmol_l,140.101,mmol_l,Cobas-8000,good specimen
+S10067,2026-03-12T19:00:00Z,potassium_mmol_l,4.301,mmol_l,Architect-ci8200,possible hemolysis
+S10068,2026-03-13T20:00:00Z,glucose_mmol_l,5.121,mmol_l,AU5800,normal appearance
+S10069,2026-03-14T21:00:00Z,creatinine_umol_l,90.854,umol_l,Cobas-8000,invalid barcode
+S10070,2026-03-15T22:00:00Z,sodium_mmol_l,141.742,mmol_l,Architect-ci8200,
+S10071,2026-03-16T23:00:00Z,potassium_mmol_l,5.129,mmol_l,AU5800,NA
+S10072,2026-03-17T00:00:00Z,glucose_mmol_l,6.244,mmol_l,Cobas-8000,routine run
+S10073,2026-03-18T01:00:00Z,creatinine_umol_l,70.859,umol_l,Architect-ci8200,repeat requested
+S10074,2026-03-19T02:00:00Z,sodium_mmol_l,138.315,mmol_l,AU5800,good specimen
+S10075,2026-03-20T03:00:00Z,potassium_mmol_l,3.867,mmol_l,Cobas-8000,possible hemolysis
+S10076,2026-03-21T04:00:00Z,glucose_mmol_l,6.643,mmol_l,Architect-ci8200,normal appearance
+S10077,2026-03-22T05:00:00Z,creatinine_umol_l,71.498,umol_l,AU5800,invalid barcode
+S10078,2026-03-23T06:00:00Z,sodium_mmol_l,139.789,mmol_l,Cobas-8000,
+S10079,2026-03-24T07:00:00Z,potassium_mmol_l,4.5,mmol_l,Architect-ci8200,NA
+S10080,2026-03-25T08:00:00Z,glucose_mmol_l,4.632,mmol_l,AU5800,routine run
+S10081,2026-03-26T09:00:00Z,creatinine_umol_l,75.595,umol_l,Cobas-8000,repeat requested
+S10082,2026-03-27T10:00:00Z,sodium_mmol_l,134.476,mmol_l,Architect-ci8200,good specimen
+S10083,2026-03-28T11:00:00Z,potassium_mmol_l,3.767,mmol_l,AU5800,possible hemolysis
+S10084,2026-03-01T12:00:00Z,glucose_mmol_l,4.819,mmol_l,Cobas-8000,normal appearance
+S10085,2026-03-02T13:00:00Z,creatinine_umol_l,86.236,umol_l,Architect-ci8200,invalid barcode
+S10086,2026-03-03T14:00:00Z,sodium_mmol_l,143.58,mmol_l,AU5800,
+S10087,2026-03-04T15:00:00Z,potassium_mmol_l,4.193,mmol_l,Cobas-8000,NA
+S10088,2026-03-05T16:00:00Z,glucose_mmol_l,5.814,mmol_l,Architect-ci8200,routine run
+S10089,2026-03-06T17:00:00Z,creatinine_umol_l,82.52,umol_l,AU5800,repeat requested
+S10090,2026-03-07T18:00:00Z,sodium_mmol_l,143.254,mmol_l,Cobas-8000,good specimen
+S10091,2026-03-08T19:00:00Z,potassium_mmol_l,4.557,mmol_l,Architect-ci8200,possible hemolysis
+S10092,2026-03-09T20:00:00Z,glucose_mmol_l,5.828,mmol_l,AU5800,normal appearance
+S10093,2026-03-10T21:00:00Z,creatinine_umol_l,64.836,umol_l,Cobas-8000,invalid barcode
+S10094,2026-03-11T22:00:00Z,sodium_mmol_l,142.71,mmol_l,Architect-ci8200,
+S10095,2026-03-12T23:00:00Z,potassium_mmol_l,4.352,mmol_l,AU5800,NA
+S10096,2026-03-13T00:00:00Z,glucose_mmol_l,6.972,mmol_l,Cobas-8000,routine run
+S10097,2026-03-14T01:00:00Z,creatinine_umol_l,,umol_l,Architect-ci8200,repeat requested
+S10098,2026-03-15T02:00:00Z,sodium_mmol_l,145.859,mmol_l,AU5800,good specimen
+S10099,2026-03-16T03:00:00Z,potassium_mmol_l,4.056,mmol_l,Cobas-8000,possible hemolysis
+S10100,2026-03-17T04:00:00Z,glucose_mmol_l,7.412,mmol_l,Architect-ci8200,normal appearance
+S10101,2026-03-18T05:00:00Z,creatinine_umol_l,81.727,umol_l,AU5800,invalid barcode
+S10102,2026-03-19T06:00:00Z,sodium_mmol_l,138.451,mmol_l,Cobas-8000,
+S10103,2026-03-20T07:00:00Z,potassium_mmol_l,3.749,mmol_l,Architect-ci8200,NA
+S10104,2026-03-21T08:00:00Z,glucose_mmol_l,5.319,mmol_l,AU5800,routine run
+S10105,2026-03-22T09:00:00Z,creatinine_umol_l,101.35,umol_l,Cobas-8000,repeat requested
+S10106,2026-03-23T10:00:00Z,sodium_mmol_l,142.449,mmol_l,Architect-ci8200,good specimen
+S10107,2026-03-24T11:00:00Z,potassium_mmol_l,4.476,mmol_l,AU5800,possible hemolysis
+S10108,2026-03-25T12:00:00Z,glucose_mmol_l,2.649,mmol_l,Cobas-8000,normal appearance
+S10109,2026-03-26T13:00:00Z,creatinine_umol_l,90.664,umol_l,Architect-ci8200,invalid barcode
+S10110,2026-03-27T14:00:00Z,sodium_mmol_l,141.668,mmol_l,AU5800,
+S10111,2026-03-28T15:00:00Z,potassium_mmol_l,3.98,mmol_l,Cobas-8000,NA
+S10112,2026-03-01T16:00:00Z,glucose_mmol_l,4.747,mmol_l,Architect-ci8200,routine run
+S10113,2026-03-02T17:00:00Z,creatinine_umol_l,79.965,umol_l,AU5800,repeat requested
+S10114,2026-03-03T18:00:00Z,sodium_mmol_l,145.175,mmol_l,Cobas-8000,good specimen
+S10115,2026-03-04T19:00:00Z,potassium_mmol_l,3.778,mmol_l,Architect-ci8200,possible hemolysis
+S10116,2026-03-05T20:00:00Z,glucose_mmol_l,4.987,mmol_l,AU5800,normal appearance
+S10117,2026-03-06T21:00:00Z,creatinine_umol_l,100.427,umol_l,Cobas-8000,invalid barcode
+S10118,2026-03-07T22:00:00Z,sodium_mmol_l,138.662,mmol_l,Architect-ci8200,
+S10119,2026-03-08T23:00:00Z,potassium_mmol_l,4.054,mmol_l,AU5800,NA
+S10120,2026-03-09T00:00:00Z,glucose_mmol_l,5.617,mmol_l,Cobas-8000,routine run
+S10121,2026-03-10T01:00:00Z,creatinine_umol_l,61.381,umol_l,Architect-ci8200,repeat requested
+S10122,2026-03-11T02:00:00Z,sodium_mmol_l,140.66,mmol_l,AU5800,good specimen
+S10123,2026-03-12T03:00:00Z,potassium_mmol_l,3.716,mmol_l,Cobas-8000,possible hemolysis
+S10124,2026-03-13T04:00:00Z,glucose_mmol_l,6.562,mmol_l,Architect-ci8200,normal appearance
+S10125,2026-03-14T05:00:00Z,creatinine_umol_l,80.048,umol_l,AU5800,invalid barcode
+S10126,2026-03-15T06:00:00Z,sodium_mmol_l,146.85,mmol_l,Cobas-8000,
+S10127,2026-03-16T07:00:00Z,potassium_mmol_l,4.312,mmol_l,Architect-ci8200,NA
+S10128,2026-03-17T08:00:00Z,glucose_mmol_l,7.139,mmol_l,AU5800,routine run
+S10129,2026-03-18T09:00:00Z,creatinine_umol_l,60.451,umol_l,Cobas-8000,repeat requested
+S10130,2026-03-19T10:00:00Z,sodium_mmol_l,139.634,mmol_l,Architect-ci8200,good specimen
+S10131,2026-03-20T11:00:00Z,potassium_mmol_l,4.329,mmol_l,AU5800,possible hemolysis
+S10132,2026-03-21T12:00:00Z,glucose_mmol_l,7.595,mmol_l,Cobas-8000,normal appearance
+S10133,2026-03-22T13:00:00Z,creatinine_umol_l,54.786,umol_l,Architect-ci8200,invalid barcode
+S10134,2026-03-23T14:00:00Z,sodium_mmol_l,142.972,mmol_l,AU5800,
+S10135,2026-03-24T15:00:00Z,potassium_mmol_l,4.437,mmol_l,Cobas-8000,NA
+S10136,2026-03-25T16:00:00Z,glucose_mmol_l,7.34,mmol_l,Architect-ci8200,routine run
+S10137,2026-03-26T17:00:00Z,creatinine_umol_l,90.686,umol_l,AU5800,repeat requested
+S10138,2026-03-27T18:00:00Z,sodium_mmol_l,140.156,mmol_l,Cobas-8000,good specimen
+S10139,2026-03-28T19:00:00Z,potassium_mmol_l,3.991,mmol_l,Architect-ci8200,possible hemolysis
+S10140,2026-03-01T20:00:00Z,glucose_mmol_l,4.002,mmol_l,AU5800,normal appearance
+S10141,2026-03-02T21:00:00Z,creatinine_umol_l,82.931,umol_l,Cobas-8000,invalid barcode
+S10142,2026-03-03T22:00:00Z,sodium_mmol_l,139.425,mmol_l,Architect-ci8200,
+S10143,2026-03-04T23:00:00Z,potassium_mmol_l,5.008,mmol_l,AU5800,NA
+S10144,2026-03-05T00:00:00Z,glucose_mmol_l,4.767,mmol_l,Cobas-8000,routine run
+S10145,2026-03-06T01:00:00Z,creatinine_umol_l,84.806,umol_l,Architect-ci8200,repeat requested
+S10146,2026-03-07T02:00:00Z,sodium_mmol_l,135.293,mmol_l,AU5800,good specimen
+S10147,2026-03-08T03:00:00Z,potassium_mmol_l,4.042,mmol_l,Cobas-8000,possible hemolysis
+S10148,2026-03-09T04:00:00Z,glucose_mmol_l,5.813,mmol_l,Architect-ci8200,normal appearance
+S10149,2026-03-10T05:00:00Z,creatinine_umol_l,92.359,umol_l,AU5800,invalid barcode
+S10150,2026-03-11T06:00:00Z,sodium_mmol_l,144.344,mmol_l,Cobas-8000,
+S10151,2026-03-12T07:00:00Z,potassium_mmol_l,4.182,mmol_l,Architect-ci8200,NA
+S10152,2026-03-13T08:00:00Z,glucose_mmol_l,4.159,mmol_l,AU5800,routine run
+S10153,2026-03-14T09:00:00Z,creatinine_umol_l,86.868,umol_l,Cobas-8000,repeat requested
+S10154,2026-03-15T10:00:00Z,sodium_mmol_l,141.551,mmol_l,Architect-ci8200,good specimen
+S10155,2026-03-16T11:00:00Z,potassium_mmol_l,4.397,mmol_l,AU5800,possible hemolysis
+S10156,2026-03-17T12:00:00Z,glucose_mmol_l,4.66,mmol_l,Cobas-8000,normal appearance
+S10157,2026-03-18T13:00:00Z,creatinine_umol_l,97.001,umol_l,Architect-ci8200,invalid barcode
+S10158,2026-03-19T14:00:00Z,sodium_mmol_l,140.264,mmol_l,AU5800,
+S10159,2026-03-20T15:00:00Z,potassium_mmol_l,4.48,mmol_l,Cobas-8000,NA
+S10160,2026-03-21T16:00:00Z,glucose_mmol_l,7.029,mmol_l,Architect-ci8200,routine run
+S10161,2026-03-22T17:00:00Z,creatinine_umol_l,89.139,umol_l,AU5800,repeat requested
+S10162,2026-03-23T18:00:00Z,sodium_mmol_l,140.86,mmol_l,Cobas-8000,good specimen
+S10163,2026-03-24T19:00:00Z,potassium_mmol_l,5.061,mmol_l,Architect-ci8200,possible hemolysis
+S10164,2026-03-25T20:00:00Z,glucose_mmol_l,5.792,mmol_l,AU5800,normal appearance
+S10165,2026-03-26T21:00:00Z,creatinine_umol_l,75.561,umol_l,Cobas-8000,invalid barcode
+S10166,2026-03-27T22:00:00Z,sodium_mmol_l,140.336,mmol_l,Architect-ci8200,
+S10167,2026-03-28T23:00:00Z,potassium_mmol_l,4.793,mmol_l,AU5800,NA
+S10168,2026-03-01T00:00:00Z,glucose_mmol_l,5.642,mmol_l,Cobas-8000,routine run
+S10169,2026-03-02T01:00:00Z,creatinine_umol_l,87.791,umol_l,Architect-ci8200,repeat requested
+S10170,2026-03-03T02:00:00Z,sodium_mmol_l,143.587,mmol_l,AU5800,good specimen
+S10171,2026-03-04T03:00:00Z,potassium_mmol_l,3.995,mmol_l,Cobas-8000,possible hemolysis
+S10172,2026-03-05T04:00:00Z,glucose_mmol_l,3.428,mmol_l,Architect-ci8200,normal appearance
+S10173,2026-03-06T05:00:00Z,creatinine_umol_l,84.491,umol_l,AU5800,invalid barcode
+S10174,2026-03-07T06:00:00Z,sodium_mmol_l,140.689,mmol_l,Cobas-8000,
+S10175,2026-03-08T07:00:00Z,potassium_mmol_l,3.957,mmol_l,Architect-ci8200,NA
+S10176,2026-03-09T08:00:00Z,glucose_mmol_l,6.545,mmol_l,AU5800,routine run
+S10177,2026-03-10T09:00:00Z,creatinine_umol_l,89.114,umol_l,Cobas-8000,repeat requested
+S10178,2026-03-11T10:00:00Z,sodium_mmol_l,137.015,mmol_l,Architect-ci8200,good specimen
+S10179,2026-03-12T11:00:00Z,potassium_mmol_l,4.407,mmol_l,AU5800,possible hemolysis
+S10180,2026-03-13T12:00:00Z,glucose_mmol_l,5.265,mmol_l,Cobas-8000,normal appearance
+S10181,2026-03-14T13:00:00Z,creatinine_umol_l,57.755,umol_l,Architect-ci8200,invalid barcode
+S10182,2026-03-15T14:00:00Z,sodium_mmol_l,141.359,mmol_l,AU5800,
+S10183,2026-03-16T15:00:00Z,potassium_mmol_l,4.182,mmol_l,Cobas-8000,NA
+S10184,2026-03-17T16:00:00Z,glucose_mmol_l,4.606,mmol_l,Architect-ci8200,routine run
+S10185,2026-03-18T17:00:00Z,creatinine_umol_l,87.844,umol_l,AU5800,repeat requested
+S10186,2026-03-19T18:00:00Z,sodium_mmol_l,141.464,mmol_l,Cobas-8000,good specimen
+S10187,2026-03-20T19:00:00Z,potassium_mmol_l,3.969,mmol_l,Architect-ci8200,possible hemolysis
+S10188,2026-03-21T20:00:00Z,glucose_mmol_l,5.98,mmol_l,AU5800,normal appearance
+S10189,2026-03-22T21:00:00Z,creatinine_umol_l,95.226,umol_l,Cobas-8000,invalid barcode
+S10190,2026-03-23T22:00:00Z,sodium_mmol_l,137.862,mmol_l,Architect-ci8200,
+S10191,2026-03-24T23:00:00Z,potassium_mmol_l,4.352,mmol_l,AU5800,NA
+S10192,2026-03-25T00:00:00Z,glucose_mmol_l,5.503,mmol_l,Cobas-8000,routine run
+S10193,2026-03-26T01:00:00Z,creatinine_umol_l,113.99,umol_l,Architect-ci8200,repeat requested
+S10194,2026-03-27T02:00:00Z,sodium_mmol_l,,mmol_l,AU5800,good specimen
+S10195,2026-03-28T03:00:00Z,potassium_mmol_l,4.478,mmol_l,Cobas-8000,possible hemolysis
+S10196,2026-03-01T04:00:00Z,glucose_mmol_l,5.133,mmol_l,Architect-ci8200,normal appearance
+S10197,2026-03-02T05:00:00Z,creatinine_umol_l,78.497,umol_l,AU5800,invalid barcode
+S10198,2026-03-03T06:00:00Z,sodium_mmol_l,145.705,mmol_l,Cobas-8000,
+S10199,2026-03-04T07:00:00Z,potassium_mmol_l,4.197,mmol_l,Architect-ci8200,NA
+S10200,2026-03-05T08:00:00Z,glucose_mmol_l,8.189,mmol_l,AU5800,routine run
+S10201,2026-03-06T09:00:00Z,creatinine_umol_l,73.368,umol_l,Cobas-8000,repeat requested
+S10202,2026-03-07T10:00:00Z,sodium_mmol_l,141.052,mmol_l,Architect-ci8200,good specimen
+S10203,2026-03-08T11:00:00Z,potassium_mmol_l,4.004,mmol_l,AU5800,possible hemolysis
+S10204,2026-03-09T12:00:00Z,glucose_mmol_l,4.671,mmol_l,Cobas-8000,normal appearance
+S10205,2026-03-10T13:00:00Z,creatinine_umol_l,80.937,umol_l,Architect-ci8200,invalid barcode
+S10206,2026-03-11T14:00:00Z,sodium_mmol_l,139.152,mmol_l,AU5800,
+S10207,2026-03-12T15:00:00Z,potassium_mmol_l,4.281,mmol_l,Cobas-8000,NA
+S10208,2026-03-13T16:00:00Z,glucose_mmol_l,2.974,mmol_l,Architect-ci8200,routine run
+S10209,2026-03-14T17:00:00Z,creatinine_umol_l,110.037,umol_l,AU5800,repeat requested
+S10210,2026-03-15T18:00:00Z,sodium_mmol_l,139.499,mmol_l,Cobas-8000,good specimen
+S10211,2026-03-16T19:00:00Z,potassium_mmol_l,19.589,mmol_l,Architect-ci8200,possible hemolysis
+S10212,2026-03-17T20:00:00Z,glucose_mmol_l,4.291,mmol_l,AU5800,normal appearance
+S10213,2026-03-18T21:00:00Z,creatinine_umol_l,84.388,umol_l,Cobas-8000,invalid barcode
+S10214,2026-03-19T22:00:00Z,sodium_mmol_l,149.495,mmol_l,Architect-ci8200,
+S10215,2026-03-20T23:00:00Z,potassium_mmol_l,3.852,mmol_l,AU5800,NA
+S10216,2026-03-21T00:00:00Z,glucose_mmol_l,3.706,mmol_l,Cobas-8000,routine run
+S10217,2026-03-22T01:00:00Z,creatinine_umol_l,71.802,umol_l,Architect-ci8200,repeat requested
+S10218,2026-03-23T02:00:00Z,sodium_mmol_l,141.417,mmol_l,AU5800,good specimen
+S10219,2026-03-24T03:00:00Z,potassium_mmol_l,4.477,mmol_l,Cobas-8000,possible hemolysis
+S10220,2026-03-25T04:00:00Z,glucose_mmol_l,7.048,mmol_l,Architect-ci8200,normal appearance
+S10221,2026-03-26T05:00:00Z,creatinine_umol_l,76.145,umol_l,AU5800,invalid barcode
+S10222,2026-03-27T06:00:00Z,sodium_mmol_l,135.193,mmol_l,Cobas-8000,
+S10223,2026-03-28T07:00:00Z,potassium_mmol_l,4.026,mmol_l,Architect-ci8200,NA
+S10224,2026-03-01T08:00:00Z,glucose_mmol_l,6.988,mmol_l,AU5800,routine run
+S10225,2026-03-02T09:00:00Z,creatinine_umol_l,86.985,umol_l,Cobas-8000,repeat requested
+S10226,2026-03-03T10:00:00Z,sodium_mmol_l,134.129,mmol_l,Architect-ci8200,good specimen
+S10227,2026-03-04T11:00:00Z,potassium_mmol_l,4.186,mmol_l,AU5800,possible hemolysis
+S10228,2026-03-05T12:00:00Z,glucose_mmol_l,7.178,mmol_l,Cobas-8000,normal appearance
+S10229,2026-03-06T13:00:00Z,creatinine_umol_l,111.898,umol_l,Architect-ci8200,invalid barcode
+S10230,2026-03-07T14:00:00Z,sodium_mmol_l,141.685,mmol_l,AU5800,
+S10231,2026-03-08T15:00:00Z,potassium_mmol_l,4.324,mmol_l,Cobas-8000,NA
+S10232,2026-03-09T16:00:00Z,glucose_mmol_l,4.012,mmol_l,Architect-ci8200,routine run
+S10233,2026-03-10T17:00:00Z,creatinine_umol_l,67.351,umol_l,AU5800,repeat requested
+S10234,2026-03-11T18:00:00Z,sodium_mmol_l,140.141,mmol_l,Cobas-8000,good specimen
+S10235,2026-03-12T19:00:00Z,potassium_mmol_l,4.401,mmol_l,Architect-ci8200,possible hemolysis
+S10236,2026-03-13T20:00:00Z,glucose_mmol_l,6.196,mmol_l,AU5800,normal appearance
+S10237,2026-03-14T21:00:00Z,creatinine_umol_l,72.827,umol_l,Cobas-8000,invalid barcode
+S10238,2026-03-15T22:00:00Z,sodium_mmol_l,136.544,mmol_l,Architect-ci8200,
+S10239,2026-03-16T23:00:00Z,potassium_mmol_l,3.889,mmol_l,AU5800,NA
+S10240,2026-03-17T00:00:00Z,glucose_mmol_l,4.112,mmol_l,Cobas-8000,routine run
+S10241,2026-03-18T01:00:00Z,creatinine_umol_l,89.651,umol_l,Architect-ci8200,repeat requested
+S10242,2026-03-19T02:00:00Z,sodium_mmol_l,133.063,mmol_l,AU5800,good specimen
+S10243,2026-03-20T03:00:00Z,potassium_mmol_l,4.067,mmol_l,Cobas-8000,possible hemolysis
+S10244,2026-03-21T04:00:00Z,glucose_mmol_l,6.04,mmol_l,Architect-ci8200,normal appearance
+S10245,2026-03-22T05:00:00Z,creatinine_umol_l,102.83,umol_l,AU5800,invalid barcode
+S10246,2026-03-23T06:00:00Z,sodium_mmol_l,140.214,mmol_l,Cobas-8000,
+S10247,2026-03-24T07:00:00Z,potassium_mmol_l,4.601,mmol_l,Architect-ci8200,NA
+S10248,2026-03-25T08:00:00Z,glucose_mmol_l,5.021,mmol_l,AU5800,routine run
+S10249,2026-03-26T09:00:00Z,creatinine_umol_l,68.834,umol_l,Cobas-8000,repeat requested
+S10250,2026-03-27T10:00:00Z,sodium_mmol_l,137.977,mmol_l,Architect-ci8200,good specimen
+S10251,2026-03-28T11:00:00Z,potassium_mmol_l,4.811,mmol_l,AU5800,possible hemolysis
+S10252,2026-03-01T12:00:00Z,glucose_mmol_l,6.693,mmol_l,Cobas-8000,normal appearance
+S10253,2026-03-02T13:00:00Z,creatinine_umol_l,87.311,umol_l,Architect-ci8200,invalid barcode
+S10254,2026-03-03T14:00:00Z,sodium_mmol_l,149.991,mmol_l,AU5800,
+S10255,2026-03-04T15:00:00Z,potassium_mmol_l,4.187,mmol_l,Cobas-8000,NA
+S10256,2026-03-05T16:00:00Z,glucose_mmol_l,6.244,mmol_l,Architect-ci8200,routine run
+S10257,2026-03-06T17:00:00Z,creatinine_umol_l,84.614,umol_l,AU5800,repeat requested
+S10258,2026-03-07T18:00:00Z,sodium_mmol_l,139.334,mmol_l,Cobas-8000,good specimen
+S10259,2026-03-08T19:00:00Z,potassium_mmol_l,5.126,mmol_l,Architect-ci8200,possible hemolysis
+S10260,2026-03-09T20:00:00Z,glucose_mmol_l,7.308,mmol_l,AU5800,normal appearance
+S10261,2026-03-10T21:00:00Z,creatinine_umol_l,59.008,umol_l,Cobas-8000,invalid barcode
+S10262,2026-03-11T22:00:00Z,sodium_mmol_l,138.8,mmol_l,Architect-ci8200,
+S10263,2026-03-12T23:00:00Z,potassium_mmol_l,4.371,mmol_l,AU5800,NA
+S10264,2026-03-13T00:00:00Z,glucose_mmol_l,6.44,mmol_l,Cobas-8000,routine run
+S10265,2026-03-14T01:00:00Z,creatinine_umol_l,59.773,umol_l,Architect-ci8200,repeat requested
+S10266,2026-03-15T02:00:00Z,sodium_mmol_l,133.233,mmol_l,AU5800,good specimen
+S10267,2026-03-16T03:00:00Z,potassium_mmol_l,3.437,mmol_l,Cobas-8000,possible hemolysis
+S10268,2026-03-17T04:00:00Z,glucose_mmol_l,5.415,mmol_l,Architect-ci8200,normal appearance
+S10269,2026-03-18T05:00:00Z,creatinine_umol_l,78.452,umol_l,AU5800,invalid barcode
+S10270,2026-03-19T06:00:00Z,sodium_mmol_l,141.036,mmol_l,Cobas-8000,
+S10271,2026-03-20T07:00:00Z,potassium_mmol_l,3.892,mmol_l,Architect-ci8200,NA
+S10272,2026-03-21T08:00:00Z,glucose_mmol_l,4.031,mmol_l,AU5800,routine run
+S10273,2026-03-22T09:00:00Z,creatinine_umol_l,49.654,umol_l,Cobas-8000,repeat requested
+S10274,2026-03-23T10:00:00Z,sodium_mmol_l,140.988,mmol_l,Architect-ci8200,good specimen
+S10275,2026-03-24T11:00:00Z,potassium_mmol_l,4.348,mmol_l,AU5800,possible hemolysis
+S10276,2026-03-25T12:00:00Z,glucose_mmol_l,6.692,mmol_l,Cobas-8000,normal appearance
+S10277,2026-03-26T13:00:00Z,creatinine_umol_l,91.862,umol_l,Architect-ci8200,invalid barcode
+S10278,2026-03-27T14:00:00Z,sodium_mmol_l,139.428,mmol_l,AU5800,
+S10279,2026-03-28T15:00:00Z,potassium_mmol_l,4.74,mmol_l,Cobas-8000,NA
+S10280,2026-03-01T16:00:00Z,glucose_mmol_l,5.336,mmol_l,Architect-ci8200,routine run
+S10281,2026-03-02T17:00:00Z,creatinine_umol_l,70.087,umol_l,AU5800,repeat requested
+S10282,2026-03-03T18:00:00Z,sodium_mmol_l,138.438,mmol_l,Cobas-8000,good specimen
+S10283,2026-03-04T19:00:00Z,potassium_mmol_l,3.966,mmol_l,Architect-ci8200,possible hemolysis
+S10284,2026-03-05T20:00:00Z,glucose_mmol_l,2.901,mmol_l,AU5800,normal appearance
+S10285,2026-03-06T21:00:00Z,creatinine_umol_l,82.345,umol_l,Cobas-8000,invalid barcode
+S10286,2026-03-07T22:00:00Z,sodium_mmol_l,140.75,mmol_l,Architect-ci8200,
+S10287,2026-03-08T23:00:00Z,potassium_mmol_l,4.055,mmol_l,AU5800,NA
+S10288,2026-03-09T00:00:00Z,glucose_mmol_l,4.643,mmol_l,Cobas-8000,routine run
+S10289,2026-03-10T01:00:00Z,creatinine_umol_l,85.577,umol_l,Architect-ci8200,repeat requested
+S10290,2026-03-11T02:00:00Z,sodium_mmol_l,145.151,mmol_l,AU5800,good specimen
+S10291,2026-03-12T03:00:00Z,potassium_mmol_l,,mmol_l,Cobas-8000,possible hemolysis
+S10292,2026-03-13T04:00:00Z,glucose_mmol_l,4.891,mmol_l,Architect-ci8200,normal appearance
+S10293,2026-03-14T05:00:00Z,creatinine_umol_l,71.128,umol_l,AU5800,invalid barcode
+S10294,2026-03-15T06:00:00Z,sodium_mmol_l,139.791,mmol_l,Cobas-8000,
+S10295,2026-03-16T07:00:00Z,potassium_mmol_l,3.694,mmol_l,Architect-ci8200,NA
+S10296,2026-03-17T08:00:00Z,glucose_mmol_l,5.35,mmol_l,AU5800,routine run
+S10297,2026-03-18T09:00:00Z,creatinine_umol_l,80.918,umol_l,Cobas-8000,repeat requested
+S10298,2026-03-19T10:00:00Z,sodium_mmol_l,145.534,mmol_l,Architect-ci8200,good specimen
+S10299,2026-03-20T11:00:00Z,potassium_mmol_l,4.577,mmol_l,AU5800,possible hemolysis
+S10300,2026-03-21T12:00:00Z,glucose_mmol_l,6.741,mmol_l,Cobas-8000,normal appearance
+S10301,2026-03-22T13:00:00Z,creatinine_umol_l,69.306,umol_l,Architect-ci8200,invalid barcode
+S10302,2026-03-23T14:00:00Z,sodium_mmol_l,142.01,mmol_l,AU5800,
+S10303,2026-03-24T15:00:00Z,potassium_mmol_l,3.744,mmol_l,Cobas-8000,NA
+S10304,2026-03-25T16:00:00Z,glucose_mmol_l,5.874,mmol_l,Architect-ci8200,routine run
+S10305,2026-03-26T17:00:00Z,creatinine_umol_l,86.281,umol_l,AU5800,repeat requested
+S10306,2026-03-27T18:00:00Z,sodium_mmol_l,137.701,mmol_l,Cobas-8000,good specimen
+S10307,2026-03-28T19:00:00Z,potassium_mmol_l,N/A,mmol_l,Architect-ci8200,possible hemolysis
+S10308,2026-03-01T20:00:00Z,glucose_mmol_l,6.181,mmol_l,AU5800,normal appearance
+S10309,2026-03-02T21:00:00Z,creatinine_umol_l,51.459,umol_l,Cobas-8000,invalid barcode
+S10310,2026-03-03T22:00:00Z,sodium_mmol_l,141.659,mmol_l,Architect-ci8200,
+S10311,2026-03-04T23:00:00Z,potassium_mmol_l,4.037,mmol_l,AU5800,NA
+S10312,2026-03-05T00:00:00Z,glucose_mmol_l,5.502,mmol_l,Cobas-8000,routine run
+S10313,2026-03-06T01:00:00Z,creatinine_umol_l,86.986,umol_l,Architect-ci8200,repeat requested
+S10314,2026-03-07T02:00:00Z,sodium_mmol_l,141.172,mmol_l,AU5800,good specimen
+S10315,2026-03-08T03:00:00Z,potassium_mmol_l,3.384,mmol_l,Cobas-8000,possible hemolysis
+S10316,2026-03-09T04:00:00Z,glucose_mmol_l,4.11,mmol_l,Architect-ci8200,normal appearance
+S10317,2026-03-10T05:00:00Z,creatinine_umol_l,91.589,umol_l,AU5800,invalid barcode
+S10318,2026-03-11T06:00:00Z,sodium_mmol_l,143.904,mmol_l,Cobas-8000,
+S10319,2026-03-12T07:00:00Z,potassium_mmol_l,4.961,mmol_l,Architect-ci8200,NA
+S10320,2026-03-13T08:00:00Z,glucose_mmol_l,7.664,mmol_l,AU5800,routine run
+S10321,2026-03-14T09:00:00Z,creatinine_umol_l,49.167,umol_l,Cobas-8000,repeat requested
+S10322,2026-03-15T10:00:00Z,sodium_mmol_l,142.308,mmol_l,Architect-ci8200,good specimen
+S10323,2026-03-16T11:00:00Z,potassium_mmol_l,3.433,mmol_l,AU5800,possible hemolysis
+S10324,2026-03-17T12:00:00Z,glucose_mmol_l,7.436,mmol_l,Cobas-8000,normal appearance
+S10325,2026-03-18T13:00:00Z,creatinine_umol_l,83.8,umol_l,Architect-ci8200,invalid barcode
+S10326,2026-03-19T14:00:00Z,sodium_mmol_l,136.576,mmol_l,AU5800,
+S10327,2026-03-20T15:00:00Z,potassium_mmol_l,5.004,mmol_l,Cobas-8000,NA
+S10328,2026-03-21T16:00:00Z,glucose_mmol_l,6.273,mmol_l,Architect-ci8200,routine run
+S10329,2026-03-22T17:00:00Z,creatinine_umol_l,51.633,umol_l,AU5800,repeat requested
+S10330,2026-03-23T18:00:00Z,sodium_mmol_l,140.88,mmol_l,Cobas-8000,good specimen
+S10331,2026-03-24T19:00:00Z,potassium_mmol_l,3.908,mmol_l,Architect-ci8200,possible hemolysis
+S10332,2026-03-25T20:00:00Z,glucose_mmol_l,5.634,mmol_l,AU5800,normal appearance
+S10333,2026-03-26T21:00:00Z,creatinine_umol_l,73.022,umol_l,Cobas-8000,invalid barcode
+S10334,2026-03-27T22:00:00Z,sodium_mmol_l,144.12,mmol_l,Architect-ci8200,
+S10335,2026-03-28T23:00:00Z,potassium_mmol_l,3.631,mmol_l,AU5800,NA
+S10336,2026-03-01T00:00:00Z,glucose_mmol_l,5.881,mmol_l,Cobas-8000,routine run
+S10337,2026-03-02T01:00:00Z,creatinine_umol_l,107.213,umol_l,Architect-ci8200,repeat requested
+S10338,2026-03-03T02:00:00Z,sodium_mmol_l,137.519,mmol_l,AU5800,good specimen
+S10339,2026-03-04T03:00:00Z,potassium_mmol_l,4.284,mmol_l,Cobas-8000,possible hemolysis
+S10340,2026-03-05T04:00:00Z,glucose_mmol_l,5.742,mmol_l,Architect-ci8200,normal appearance
+S10341,2026-03-06T05:00:00Z,creatinine_umol_l,69.654,umol_l,AU5800,invalid barcode
+S10342,2026-03-07T06:00:00Z,sodium_mmol_l,141.944,mmol_l,Cobas-8000,
+S10343,2026-03-08T07:00:00Z,potassium_mmol_l,4.239,mmol_l,Architect-ci8200,NA
+S10344,2026-03-09T08:00:00Z,glucose_mmol_l,4.367,mmol_l,AU5800,routine run
+S10345,2026-03-10T09:00:00Z,creatinine_umol_l,106.43,umol_l,Cobas-8000,repeat requested
+S10346,2026-03-11T10:00:00Z,sodium_mmol_l,142.375,mmol_l,Architect-ci8200,good specimen
+S10347,2026-03-12T11:00:00Z,potassium_mmol_l,4.133,mmol_l,AU5800,possible hemolysis
+S10348,2026-03-13T12:00:00Z,glucose_mmol_l,4.736,mmol_l,Cobas-8000,normal appearance
+S10349,2026-03-14T13:00:00Z,creatinine_umol_l,68.235,umol_l,Architect-ci8200,invalid barcode
+S10350,2026-03-15T14:00:00Z,sodium_mmol_l,143.693,mmol_l,AU5800,
+S10351,2026-03-16T15:00:00Z,potassium_mmol_l,4.141,mmol_l,Cobas-8000,NA
+S10352,2026-03-17T16:00:00Z,glucose_mmol_l,6.051,mmol_l,Architect-ci8200,routine run
+S10353,2026-03-18T17:00:00Z,creatinine_umol_l,77.233,umol_l,AU5800,repeat requested
+S10354,2026-03-19T18:00:00Z,sodium_mmol_l,141.849,mmol_l,Cobas-8000,good specimen
+S10355,2026-03-20T19:00:00Z,potassium_mmol_l,4.154,mmol_l,Architect-ci8200,possible hemolysis
+S10356,2026-03-21T20:00:00Z,glucose_mmol_l,6.417,mmol_l,AU5800,normal appearance
+S10357,2026-03-22T21:00:00Z,creatinine_umol_l,77.252,umol_l,Cobas-8000,invalid barcode
+S10358,2026-03-23T22:00:00Z,sodium_mmol_l,142.489,mmol_l,Architect-ci8200,
+S10359,2026-03-24T23:00:00Z,potassium_mmol_l,4.469,mmol_l,AU5800,NA
+S10360,2026-03-25T00:00:00Z,glucose_mmol_l,5.36,mmol_l,Cobas-8000,routine run
+S10361,2026-03-26T01:00:00Z,creatinine_umol_l,67.103,umol_l,Architect-ci8200,repeat requested
+S10362,2026-03-27T02:00:00Z,sodium_mmol_l,137.18,mmol_l,AU5800,good specimen
+S10363,2026-03-28T03:00:00Z,potassium_mmol_l,3.904,mmol_l,Cobas-8000,possible hemolysis
+S10364,2026-03-01T04:00:00Z,glucose_mmol_l,4.319,mmol_l,Architect-ci8200,normal appearance
+S10365,2026-03-02T05:00:00Z,creatinine_umol_l,92.987,umol_l,AU5800,invalid barcode
+S10366,2026-03-03T06:00:00Z,sodium_mmol_l,139.86,mmol_l,Cobas-8000,
+S10367,2026-03-04T07:00:00Z,potassium_mmol_l,4.828,mmol_l,Architect-ci8200,NA
+S10368,2026-03-05T08:00:00Z,glucose_mmol_l,8.235,mmol_l,AU5800,routine run
+S10369,2026-03-06T09:00:00Z,creatinine_umol_l,80.363,umol_l,Cobas-8000,repeat requested
+S10370,2026-03-07T10:00:00Z,sodium_mmol_l,135.356,mmol_l,Architect-ci8200,good specimen
+S10371,2026-03-08T11:00:00Z,potassium_mmol_l,4.047,mmol_l,AU5800,possible hemolysis
+S10372,2026-03-09T12:00:00Z,glucose_mmol_l,5.41,mmol_l,Cobas-8000,normal appearance
+S10373,2026-03-10T13:00:00Z,creatinine_umol_l,57.673,umol_l,Architect-ci8200,invalid barcode
+S10374,2026-03-11T14:00:00Z,sodium_mmol_l,139.249,mmol_l,AU5800,
+S10375,2026-03-12T15:00:00Z,potassium_mmol_l,4.315,mmol_l,Cobas-8000,NA
+S10376,2026-03-13T16:00:00Z,glucose_mmol_l,4.949,mmol_l,Architect-ci8200,routine run
+S10377,2026-03-14T17:00:00Z,creatinine_umol_l,68.474,umol_l,AU5800,repeat requested
+S10378,2026-03-15T18:00:00Z,sodium_mmol_l,137.724,mmol_l,Cobas-8000,good specimen
+S10379,2026-03-16T19:00:00Z,potassium_mmol_l,4.915,mmol_l,Architect-ci8200,possible hemolysis
+S10380,2026-03-17T20:00:00Z,glucose_mmol_l,5.308,mmol_l,AU5800,normal appearance
+S10381,2026-03-18T21:00:00Z,creatinine_umol_l,67.551,umol_l,Cobas-8000,invalid barcode
+S10382,2026-03-19T22:00:00Z,sodium_mmol_l,138.881,mmol_l,Architect-ci8200,
+S10383,2026-03-20T23:00:00Z,potassium_mmol_l,4.582,mmol_l,AU5800,NA
+S10384,2026-03-21T00:00:00Z,glucose_mmol_l,4.678,mmol_l,Cobas-8000,routine run
+S10385,2026-03-22T01:00:00Z,creatinine_umol_l,87.228,umol_l,Architect-ci8200,repeat requested
+S10386,2026-03-23T02:00:00Z,sodium_mmol_l,142.184,mmol_l,AU5800,good specimen
+S10387,2026-03-24T03:00:00Z,potassium_mmol_l,4.5,mmol_l,Cobas-8000,possible hemolysis
+S10388,2026-03-25T04:00:00Z,glucose_mmol_l,,mmol_l,Architect-ci8200,normal appearance
+S10389,2026-03-26T05:00:00Z,creatinine_umol_l,71.743,umol_l,AU5800,invalid barcode
+S10390,2026-03-27T06:00:00Z,sodium_mmol_l,143.398,mmol_l,Cobas-8000,
+S10391,2026-03-28T07:00:00Z,potassium_mmol_l,3.883,mmol_l,Architect-ci8200,NA
+S10392,2026-03-01T08:00:00Z,glucose_mmol_l,5.024,mmol_l,AU5800,routine run
+S10393,2026-03-02T09:00:00Z,creatinine_umol_l,97.941,umol_l,Cobas-8000,repeat requested
+S10394,2026-03-03T10:00:00Z,sodium_mmol_l,142.467,mmol_l,Architect-ci8200,good specimen
+S10395,2026-03-04T11:00:00Z,potassium_mmol_l,4.201,mmol_l,AU5800,possible hemolysis
+S10396,2026-03-05T12:00:00Z,glucose_mmol_l,4.07,mmol_l,Cobas-8000,normal appearance
+S10397,2026-03-06T13:00:00Z,creatinine_umol_l,88.425,umol_l,Architect-ci8200,invalid barcode
+S10398,2026-03-07T14:00:00Z,sodium_mmol_l,138.109,mmol_l,AU5800,
+S10399,2026-03-08T15:00:00Z,potassium_mmol_l,3.83,mmol_l,Cobas-8000,NA
+S10400,2026-03-09T16:00:00Z,glucose_mmol_l,4.722,mmol_l,Architect-ci8200,routine run
+S10401,2026-03-10T17:00:00Z,creatinine_umol_l,83.697,umol_l,AU5800,repeat requested
+S10402,2026-03-11T18:00:00Z,sodium_mmol_l,133.637,mmol_l,Cobas-8000,good specimen
+S10403,2026-03-12T19:00:00Z,potassium_mmol_l,4.344,mmol_l,Architect-ci8200,possible hemolysis
+S10404,2026-03-13T20:00:00Z,glucose_mmol_l,5.709,mmol_l,AU5800,normal appearance
+S10405,2026-03-14T21:00:00Z,creatinine_umol_l,71.232,umol_l,Cobas-8000,invalid barcode
+S10406,2026-03-15T22:00:00Z,sodium_mmol_l,143.111,mmol_l,Architect-ci8200,
+S10407,2026-03-16T23:00:00Z,potassium_mmol_l,4.445,mmol_l,AU5800,NA
+S10408,2026-03-17T00:00:00Z,glucose_mmol_l,4.772,mmol_l,Cobas-8000,routine run
+S10409,2026-03-18T01:00:00Z,creatinine_umol_l,69.95,umol_l,Architect-ci8200,repeat requested
+S10410,2026-03-19T02:00:00Z,sodium_mmol_l,142.085,mmol_l,AU5800,good specimen
+S10411,2026-03-20T03:00:00Z,potassium_mmol_l,3.594,mmol_l,Cobas-8000,possible hemolysis
+S10412,2026-03-21T04:00:00Z,glucose_mmol_l,5.101,mmol_l,Architect-ci8200,normal appearance
+S10413,2026-03-22T05:00:00Z,creatinine_umol_l,70.534,umol_l,AU5800,invalid barcode
+S10414,2026-03-23T06:00:00Z,sodium_mmol_l,140.21,mmol_l,Cobas-8000,
+S10415,2026-03-24T07:00:00Z,potassium_mmol_l,4.284,mmol_l,Architect-ci8200,NA
+S10416,2026-03-25T08:00:00Z,glucose_mmol_l,5.544,mmol_l,AU5800,routine run
+S10417,2026-03-26T09:00:00Z,creatinine_umol_l,97.023,umol_l,Cobas-8000,repeat requested
+S10418,2026-03-27T10:00:00Z,sodium_mmol_l,140.684,mmol_l,Architect-ci8200,good specimen
+S10419,2026-03-28T11:00:00Z,potassium_mmol_l,4.074,mmol_l,AU5800,possible hemolysis
+S10420,2026-03-01T12:00:00Z,glucose_mmol_l,4.047,mmol_l,Cobas-8000,normal appearance
+S10421,2026-03-02T13:00:00Z,creatinine_umol_l,90.828,umol_l,Architect-ci8200,invalid barcode
+S10422,2026-03-03T14:00:00Z,sodium_mmol_l,566.338,mmol_l,AU5800,
+S10423,2026-03-04T15:00:00Z,potassium_mmol_l,4.78,mmol_l,Cobas-8000,NA
+S10424,2026-03-05T16:00:00Z,glucose_mmol_l,4.603,mmol_l,Architect-ci8200,routine run
+S10425,2026-03-06T17:00:00Z,creatinine_umol_l,80.396,umol_l,AU5800,repeat requested
+S10426,2026-03-07T18:00:00Z,sodium_mmol_l,139.824,mmol_l,Cobas-8000,good specimen
+S10427,2026-03-08T19:00:00Z,potassium_mmol_l,4.165,mmol_l,Architect-ci8200,possible hemolysis
+S10428,2026-03-09T20:00:00Z,glucose_mmol_l,5.512,mmol_l,AU5800,normal appearance
+S10429,2026-03-10T21:00:00Z,creatinine_umol_l,54.282,umol_l,Cobas-8000,invalid barcode
+S10430,2026-03-11T22:00:00Z,sodium_mmol_l,142.475,mmol_l,Architect-ci8200,
+S10431,2026-03-12T23:00:00Z,potassium_mmol_l,4.461,mmol_l,AU5800,NA
+S10432,2026-03-13T00:00:00Z,glucose_mmol_l,6.857,mmol_l,Cobas-8000,routine run
+S10433,2026-03-14T01:00:00Z,creatinine_umol_l,113.744,umol_l,Architect-ci8200,repeat requested
+S10434,2026-03-15T02:00:00Z,sodium_mmol_l,139.043,mmol_l,AU5800,good specimen
+S10435,2026-03-16T03:00:00Z,potassium_mmol_l,4.186,mmol_l,Cobas-8000,possible hemolysis
+S10436,2026-03-17T04:00:00Z,glucose_mmol_l,5.512,mmol_l,Architect-ci8200,normal appearance
+S10437,2026-03-18T05:00:00Z,creatinine_umol_l,109.133,umol_l,AU5800,invalid barcode
+S10438,2026-03-19T06:00:00Z,sodium_mmol_l,134.806,mmol_l,Cobas-8000,
+S10439,2026-03-20T07:00:00Z,potassium_mmol_l,4.394,mmol_l,Architect-ci8200,NA
+S10440,2026-03-21T08:00:00Z,glucose_mmol_l,3.735,mmol_l,AU5800,routine run
+S10441,2026-03-22T09:00:00Z,creatinine_umol_l,41.276,umol_l,Cobas-8000,repeat requested
+S10442,2026-03-23T10:00:00Z,sodium_mmol_l,133.938,mmol_l,Architect-ci8200,good specimen
+S10443,2026-03-24T11:00:00Z,potassium_mmol_l,3.647,mmol_l,AU5800,possible hemolysis
+S10444,2026-03-25T12:00:00Z,glucose_mmol_l,6.783,mmol_l,Cobas-8000,normal appearance
+S10445,2026-03-26T13:00:00Z,creatinine_umol_l,66.975,umol_l,Architect-ci8200,invalid barcode
+S10446,2026-03-27T14:00:00Z,sodium_mmol_l,139.318,mmol_l,AU5800,
+S10447,2026-03-28T15:00:00Z,potassium_mmol_l,3.735,mmol_l,Cobas-8000,NA
+S10448,2026-03-01T16:00:00Z,glucose_mmol_l,6.233,mmol_l,Architect-ci8200,routine run
+S10449,2026-03-02T17:00:00Z,creatinine_umol_l,63.471,umol_l,AU5800,repeat requested
+S10450,2026-03-03T18:00:00Z,sodium_mmol_l,143.953,mmol_l,Cobas-8000,good specimen
+S10451,2026-03-04T19:00:00Z,potassium_mmol_l,3.803,mmol_l,Architect-ci8200,possible hemolysis
+S10452,2026-03-05T20:00:00Z,glucose_mmol_l,4.582,mmol_l,AU5800,normal appearance
+S10453,2026-03-06T21:00:00Z,creatinine_umol_l,81.841,umol_l,Cobas-8000,invalid barcode
+S10454,2026-03-07T22:00:00Z,sodium_mmol_l,140.074,mmol_l,Architect-ci8200,
+S10455,2026-03-08T23:00:00Z,potassium_mmol_l,4.77,mmol_l,AU5800,NA
+S10456,2026-03-09T00:00:00Z,glucose_mmol_l,5.644,mmol_l,Cobas-8000,routine run
+S10457,2026-03-10T01:00:00Z,creatinine_umol_l,61.882,umol_l,Architect-ci8200,repeat requested
+S10458,2026-03-11T02:00:00Z,sodium_mmol_l,138.319,mmol_l,AU5800,good specimen
+S10459,2026-03-12T03:00:00Z,potassium_mmol_l,3.971,mmol_l,Cobas-8000,possible hemolysis
+S10460,2026-03-13T04:00:00Z,glucose_mmol_l,6.37,mmol_l,Architect-ci8200,normal appearance
+S10461,2026-03-14T05:00:00Z,creatinine_umol_l,85.757,umol_l,AU5800,invalid barcode
+S10462,2026-03-15T06:00:00Z,sodium_mmol_l,139.642,mmol_l,Cobas-8000,
+S10463,2026-03-16T07:00:00Z,potassium_mmol_l,4.548,mmol_l,Architect-ci8200,NA
+S10464,2026-03-17T08:00:00Z,glucose_mmol_l,4.866,mmol_l,AU5800,routine run
+S10465,2026-03-18T09:00:00Z,creatinine_umol_l,77.956,umol_l,Cobas-8000,repeat requested
+S10466,2026-03-19T10:00:00Z,sodium_mmol_l,140.542,mmol_l,Architect-ci8200,good specimen
+S10467,2026-03-20T11:00:00Z,potassium_mmol_l,4.811,mmol_l,AU5800,possible hemolysis
+S10468,2026-03-21T12:00:00Z,glucose_mmol_l,5.382,mmol_l,Cobas-8000,normal appearance
+S10469,2026-03-22T13:00:00Z,creatinine_umol_l,74.738,umol_l,Architect-ci8200,invalid barcode
+S10470,2026-03-23T14:00:00Z,sodium_mmol_l,136.862,mmol_l,AU5800,
+S10471,2026-03-24T15:00:00Z,potassium_mmol_l,4.474,mmol_l,Cobas-8000,NA
+S10472,2026-03-25T16:00:00Z,glucose_mmol_l,4.795,mmol_l,Architect-ci8200,routine run
+S10473,2026-03-26T17:00:00Z,creatinine_umol_l,85.155,umol_l,AU5800,repeat requested
+S10474,2026-03-27T18:00:00Z,sodium_mmol_l,134.295,mmol_l,Cobas-8000,good specimen
+S10475,2026-03-28T19:00:00Z,potassium_mmol_l,4.617,mmol_l,Architect-ci8200,possible hemolysis
+S10476,2026-03-01T20:00:00Z,glucose_mmol_l,3.902,mmol_l,AU5800,normal appearance
+S10477,2026-03-02T21:00:00Z,creatinine_umol_l,68.34,umol_l,Cobas-8000,invalid barcode
+S10478,2026-03-03T22:00:00Z,sodium_mmol_l,143.176,mmol_l,Architect-ci8200,
+S10479,2026-03-04T23:00:00Z,potassium_mmol_l,3.666,mmol_l,AU5800,NA
+S10480,2026-03-05T00:00:00Z,glucose_mmol_l,5.405,mmol_l,Cobas-8000,routine run
+S10481,2026-03-06T01:00:00Z,creatinine_umol_l,81.114,umol_l,Architect-ci8200,repeat requested
+S10482,2026-03-07T02:00:00Z,sodium_mmol_l,137.004,mmol_l,AU5800,good specimen
+S10483,2026-03-08T03:00:00Z,potassium_mmol_l,4.737,mmol_l,Cobas-8000,possible hemolysis
+S10484,2026-03-09T04:00:00Z,glucose_mmol_l,7.299,mmol_l,Architect-ci8200,normal appearance
+S10485,2026-03-10T05:00:00Z,creatinine_umol_l,,umol_l,AU5800,invalid barcode
+S10486,2026-03-11T06:00:00Z,sodium_mmol_l,135.653,mmol_l,Cobas-8000,
+S10487,2026-03-12T07:00:00Z,potassium_mmol_l,4.523,mmol_l,Architect-ci8200,NA
+S10488,2026-03-13T08:00:00Z,glucose_mmol_l,3.936,mmol_l,AU5800,routine run
+S10489,2026-03-14T09:00:00Z,creatinine_umol_l,74.17,umol_l,Cobas-8000,repeat requested
+S10490,2026-03-15T10:00:00Z,sodium_mmol_l,140.389,mmol_l,Architect-ci8200,good specimen
+S10491,2026-03-16T11:00:00Z,potassium_mmol_l,4.477,mmol_l,AU5800,possible hemolysis
+S10492,2026-03-17T12:00:00Z,glucose_mmol_l,5.232,mmol_l,Cobas-8000,normal appearance
+S10493,2026-03-18T13:00:00Z,creatinine_umol_l,81.428,umol_l,Architect-ci8200,invalid barcode
+S10494,2026-03-19T14:00:00Z,sodium_mmol_l,137.67,mmol_l,AU5800,
+S10495,2026-03-20T15:00:00Z,potassium_mmol_l,4.717,mmol_l,Cobas-8000,NA
+S10496,2026-03-21T16:00:00Z,glucose_mmol_l,4.906,mmol_l,Architect-ci8200,routine run
+S10497,2026-03-22T17:00:00Z,creatinine_umol_l,85.096,umol_l,AU5800,repeat requested
+S10498,2026-03-23T18:00:00Z,sodium_mmol_l,138.465,mmol_l,Cobas-8000,good specimen
+S10499,2026-03-24T19:00:00Z,potassium_mmol_l,4.243,mmol_l,Architect-ci8200,possible hemolysis

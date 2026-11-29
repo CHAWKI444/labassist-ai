@@ -24,6 +24,11 @@ import { LabVisionOverviewPage } from "./pages/labvision/OverviewPage";
 import { LabVisionQualityPage } from "./pages/labvision/QualityPage";
 import { LabVisionReportsPage } from "./pages/labvision/ReportsPage";
 import { LabVisionTrendsPage } from "./pages/labvision/TrendsPage";
+import { BigDataLayout } from "./components/bigdata/BigDataLayout";
+import { BigDataOverviewPage } from "./pages/bigdata/OverviewPage";
+import { BigDataJobsPage } from "./pages/bigdata/JobsPage";
+import { BigDataStreamingPage } from "./pages/bigdata/StreamingPage";
+import { BigDataHistoryPage } from "./pages/bigdata/HistoryPage";
 
 // Recharts is only downloaded when the dashboard is opened.
 const AnalyticsDashboardPage = lazy(() =>
@@ -93,6 +98,19 @@ export default function App() {
           <Route path="trends" element={<LabVisionTrendsPage />} />
           <Route path="reports" element={<LabVisionReportsPage />} />
           <Route path="history" element={<LabVisionHistoryPage />} />
+        </Route>
+        <Route
+          path="/bigdata"
+          element={
+            <ProtectedRoute roles={["staff", "admin"]}>
+              <BigDataLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<BigDataOverviewPage />} />
+          <Route path="jobs" element={<BigDataJobsPage />} />
+          <Route path="streaming" element={<BigDataStreamingPage />} />
+          <Route path="history" element={<BigDataHistoryPage />} />
         </Route>
         <Route
           path="/invitations"

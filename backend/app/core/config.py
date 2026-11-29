@@ -66,6 +66,25 @@ class Settings(BaseSettings):
     labvision_max_findings: int = 5000
     labvision_retention_days: int = 30
 
+    # Big Data: optional Spark/Kafka; datasets staged on disk as Parquet. App works without them.
+    bigdata_enabled: bool = True
+    bigdata_max_upload_mb: int = 200
+    bigdata_max_rows: int = 5_000_000
+    bigdata_max_columns: int = 500
+    bigdata_spark_row_threshold: int = 50_000
+    bigdata_spark_enabled: bool = True
+    bigdata_spark_master: str = "local[2]"
+    bigdata_spark_driver_memory: str = "2g"
+    bigdata_spark_max_result_mb: int = 256
+    bigdata_job_timeout_seconds: int = 600
+    bigdata_pandas_fallback_max_rows: int = 200_000
+    bigdata_retention_days: int = 30
+    bigdata_kafka_enabled: bool = False
+    bigdata_kafka_brokers: str = "127.0.0.1:9092"
+    bigdata_kafka_topic: str = "labassist.lab.events"
+    bigdata_kafka_group_id: str = "labassist-bigdata"
+    bigdata_stream_window_seconds: int = 60
+
     frontend_base_url: str = "http://localhost:5173"
     invitation_expire_hours: int = 72
 
@@ -127,6 +146,22 @@ class Settings(BaseSettings):
     def labvision_max_upload_bytes(self) -> int:
         return self.labvision_max_upload_mb * 1024 * 1024
 
+    @property
+    def bigdata_dir(self) -> Path:
+        return self.data_dir / "bigdata"
+
+    @property
+    def bigdata_staging_dir(self) -> Path:
+        return self.bigdata_dir / "staging"
+
+    @property
+    def bigdata_parquet_dir(self) -> Path:
+        return self.bigdata_dir / "parquet"
+
+    @property
+    def bigdata_max_upload_bytes(self) -> int:
+        return self.bigdata_max_upload_mb * 1024 * 1024
+
 
 @lru_cache
 def get_settings() -> Settings:
@@ -138,4 +173,7 @@ def get_settings() -> Settings:
         )
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
     settings.index_dir.mkdir(parents=True, exist_ok=True)
+    if settings.bigdata_enabled:
+        settings.bigdata_staging_dir.mkdir(parents=True, exist_ok=True)
+        settings.bigdata_parquet_dir.mkdir(parents=True, exist_ok=True)
     return settings

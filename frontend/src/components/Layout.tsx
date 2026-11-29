@@ -1,4 +1,4 @@
-import { ScanSearch, type LucideIcon } from "lucide-react";
+import { Database, ScanSearch, type LucideIcon } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { isAdmin, isStaff, useAuth } from "../hooks/useAuth";
@@ -40,6 +40,10 @@ const PAGE_TITLES: [string, string, string][] = [
   ["/labvision/reports", "LabVision AI", "Reports"],
   ["/labvision/history", "LabVision AI", "Analysis history"],
   ["/labvision", "LabVision AI", "Overview"],
+  ["/bigdata/jobs", "Big Data", "Upload & process"],
+  ["/bigdata/streaming", "Big Data", "Streaming"],
+  ["/bigdata/history", "Big Data", "History"],
+  ["/bigdata", "Big Data", "Overview"],
   ["/admin/users", "Administration", "User management"],
   ["/admin", "Administration", "AI performance"],
 ];
@@ -77,6 +81,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         { to: "/staff/documents", label: "Documents", icon: "file" },
         { to: "/staff/knowledge", label: "Knowledge base", icon: "book" },
         { to: "/labvision", label: "LabVision AI", icon: ScanSearch },
+        { to: "/bigdata", label: "Big Data", icon: Database },
         { to: "/invitations", label: "Invitations", icon: "mail" },
       ],
     });

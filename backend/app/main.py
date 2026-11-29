@@ -26,6 +26,7 @@ def _purge_expired(services: Services) -> None:
         services.mag.purge_expired(db)
         purge_expired_metrics(db, services.settings.metrics_retention_days)
         services.labvision.purge_expired(db)
+        services.bigdata.purge_expired(db)
 
 
 async def _retention_loop(services: Services, interval_seconds: int = 3600) -> None:
@@ -59,12 +60,14 @@ def create_app(services: Services | None = None) -> FastAPI:
         if getattr(app.state, "services", None) is None:
             app.state.services = build_services(settings, session_factory())
         _startup_checks(app.state.services)
+        app.state.services.bigdata.start()
         task = asyncio.create_task(_retention_loop(app.state.services))
         logger.info("LabAssist AI started (model=%s)", settings.ollama_model)
         yield
         task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await task
+        app.state.services.bigdata.stop()
 
     app = FastAPI(title=settings.app_name, version="1.0.0", lifespan=lifespan)
     app.state.services = services

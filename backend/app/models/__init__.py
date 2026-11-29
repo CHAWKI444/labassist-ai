@@ -7,6 +7,7 @@ from app.models.metric import RequestMetric
 from app.models.notification import Notification
 from app.models.invitation import Invitation
 from app.models.labvision import LabVisionAnalysis, LabVisionFinding
+from app.models.bigdata import BigDataDataset, BigDataJob, BigDataStreamMetric
 
 __all__ = [
     "Role",
@@ -24,4 +25,7 @@ __all__ = [
     "Invitation",
     "LabVisionAnalysis",
     "LabVisionFinding",
+    "BigDataDataset",
+    "BigDataJob",
+    "BigDataStreamMetric",
 ]

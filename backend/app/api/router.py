@@ -4,6 +4,7 @@ from app.api import (
     account,
     admin,
     auth,
+    bigdata,
     chat,
     conversations,
     dashboard,
@@ -20,6 +21,6 @@ from app.api import (
 api_router = APIRouter(prefix="/api")
 for module in (
     health, auth, account, chat, conversations, documents, knowledge, memories, notifications, invitations, users,
-    dashboard, admin, labvision,
+    dashboard, admin, labvision, bigdata,
 ):
     api_router.include_router(module.router)

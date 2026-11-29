@@ -1,0 +1,7 @@
+# Optional Big Data stack (Spark local, Parquet, Kafka).
+# Install into the same venv after requirements-dev.txt:
+#   pip install -r requirements-bigdata.txt
+# Requires a JDK 17+ on PATH (JAVA_HOME) for PySpark.
+pyspark>=3.5,<4
+pyarrow>=15
+kafka-python>=2.0.2

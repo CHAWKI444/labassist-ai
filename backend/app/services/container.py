@@ -8,6 +8,7 @@ from app.services.email import EmailSender, build_email_sender
 from app.services.embeddings import Embedder, build_embedder
 from app.services.invitations import InvitationService
 from app.services.labvision.service import LabVisionService
+from app.services.bigdata.service import BigDataService
 from app.services.llm import LLMClient, OllamaClient
 from app.services.mag.service import MagService
 from app.services.orchestration.orchestrator import Orchestrator
@@ -29,6 +30,7 @@ class Services:
     email: EmailSender
     invitations: InvitationService
     labvision: LabVisionService
+    bigdata: BigDataService
 
 
 def build_services(
@@ -50,4 +52,7 @@ def build_services(
     orchestrator = Orchestrator(settings, rag, cag, mag, llm)
     invitations = InvitationService(settings, email)
     labvision = LabVisionService(settings, llm)
-    return Services(settings, sessions, embedder, store, llm, rag, cag, mag, orchestrator, email, invitations, labvision)
+    bigdata = BigDataService(settings, sessions, llm)
+    return Services(
+        settings, sessions, embedder, store, llm, rag, cag, mag, orchestrator, email, invitations, labvision, bigdata
+    )

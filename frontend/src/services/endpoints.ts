@@ -46,6 +46,15 @@ import type {
   LabVisionConfig,
   ReviewStatus,
 } from "../types/labvision";
+import type {
+  BigDataDataset,
+  BigDataStatus,
+  JobDetail,
+  JobSummary,
+  OverviewStats,
+  ProcessRequest,
+  StreamStatus,
+} from "../types/bigdata";
 import { api, downloadFile, query, request, uploadWithProgress } from "./api";
 
 export const authApi = {
@@ -261,4 +270,25 @@ export const labvisionApi = {
   explain: (id: number) => api.post<Analysis>(`/labvision/analyses/${id}/explanation`),
   review: (findingId: number, status: ReviewStatus, note?: string | null) =>
     api.patch<Finding>(`/labvision/findings/${findingId}/review`, { status, note: note ?? null }),
+};
+
+export const bigdataApi = {
+  status: () => api.get<BigDataStatus>("/bigdata/status"),
+  overview: () => api.get<OverviewStats>("/bigdata/overview"),
+  upload: (file: File, onProgress?: (fraction: number) => void, signal?: AbortSignal) => {
+    const form = new FormData();
+    form.append("file", file);
+    return uploadWithProgress<BigDataDataset>("/bigdata/datasets/upload", form, onProgress, signal);
+  },
+  datasets: () => api.get<BigDataDataset[]>("/bigdata/datasets"),
+  dataset: (id: number) => api.get<BigDataDataset>(`/bigdata/datasets/${id}`),
+  startJob: (payload: ProcessRequest) => api.post<JobDetail>("/bigdata/jobs", payload),
+  jobs: () => api.get<JobSummary[]>("/bigdata/jobs"),
+  job: (id: number) => api.get<JobDetail>(`/bigdata/jobs/${id}`),
+  stats: (id: number) => api.get<Record<string, unknown>>(`/bigdata/jobs/${id}/stats`),
+  quality: (id: number) => api.get<Record<string, unknown>>(`/bigdata/jobs/${id}/quality`),
+  aiSummary: (id: number) => api.post<JobDetail>(`/bigdata/jobs/${id}/ai-summary`),
+  download: (id: number) => downloadFile(`/bigdata/jobs/${id}/download`, `bigdata-job-${id}.zip`),
+  removeJob: (id: number) => api.delete(`/bigdata/jobs/${id}`),
+  streaming: () => api.get<StreamStatus>("/bigdata/streaming"),
 };

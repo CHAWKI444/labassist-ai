@@ -163,6 +163,26 @@ if ($PremiereFois) {
     }
 }
 
+# Portable JDK 17 for Spark (installed by scripts/setup-bigdata.ps1)
+$portableJdk = Join-Path $Root "tools\jdk-17"
+if (Test-Path (Join-Path $portableJdk "bin\java.exe")) {
+    $env:JAVA_HOME = $portableJdk
+    $env:Path = "$portableJdk\bin;$env:Path"
+    Write-Host "JAVA_HOME -> $portableJdk (Spark)"
+}
+
+# Hadoop winutils + low native-thread pressure (16 GB Windows)
+$hadoopHome = Join-Path $Root "tools\hadoop"
+if (Test-Path (Join-Path $hadoopHome "bin\winutils.exe")) {
+    $env:HADOOP_HOME = $hadoopHome
+    $env:Path = "$(Join-Path $hadoopHome 'bin');$env:Path"
+    Write-Host "HADOOP_HOME -> $hadoopHome"
+}
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:NUMEXPR_NUM_THREADS = "1"
+
 Write-Step "Demarrage des serveurs"
 if (Test-PortOpen 8000) {
     Write-Warn "Le port 8000 est deja utilise. Le backend n'est pas relance."

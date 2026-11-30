@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import socket
 import threading
 import time
 from collections import deque
@@ -19,26 +20,48 @@ from app.models.bigdata import BigDataStreamMetric
 logger = logging.getLogger(__name__)
 
 
+# A down broker used to be probed with KafkaAdminClient on every status refresh.
+# Each probe blocked for about 10s and opened its own client thread, which filled
+# the browser's connection limit and made later requests fail as "server unreachable".
+_PROBE_TIMEOUT_SECONDS = 0.4
+_CACHE_TTL_SECONDS = 15.0
+_cache_lock = threading.Lock()
+_cache: tuple[float, str, bool] | None = None
+
+
+def _tcp_open(brokers: str) -> bool:
+    for item in brokers.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        host, sep, port_text = item.rpartition(":")
+        if not sep:
+            host, port_text = item, "9092"
+        try:
+            port = int(port_text)
+        except ValueError:
+            continue
+        try:
+            with socket.create_connection((host, port), timeout=_PROBE_TIMEOUT_SECONDS):
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def kafka_reachable(settings: Settings) -> bool:
+    """True when a broker accepts a TCP connection. Result is cached briefly."""
     if not settings.bigdata_kafka_enabled:
         return False
-    try:
-        from kafka import KafkaConsumer
-        from kafka.errors import KafkaError
-    except ImportError:
-        return False
-    try:
-        consumer = KafkaConsumer(
-            bootstrap_servers=settings.bigdata_kafka_brokers.split(","),
-            consumer_timeout_ms=2000,
-            request_timeout_ms=3000,
-            api_version_auto_timeout_ms=3000,
-        )
-        consumer.topics()
-        consumer.close()
-        return True
-    except Exception:  # noqa: BLE001
-        return False
+    brokers = settings.bigdata_kafka_brokers
+    now = time.monotonic()
+    with _cache_lock:
+        global _cache
+        if _cache is not None and _cache[1] == brokers and now - _cache[0] < _CACHE_TTL_SECONDS:
+            return _cache[2]
+        ok = _tcp_open(brokers)
+        _cache = (time.monotonic(), brokers, ok)
+        return ok
 
 
 class StreamProcessor:
@@ -50,6 +73,7 @@ class StreamProcessor:
         self._thread: threading.Thread | None = None
         self._stop = threading.Event()
         self._active = False
+        self._start_after = 0.0
         self._latest: dict[str, Any] = {}
         self._recent: deque[dict[str, Any]] = deque(maxlen=30)
         self._lock = threading.Lock()
@@ -60,6 +84,8 @@ class StreamProcessor:
 
     def status(self) -> dict[str, Any]:
         reachable = kafka_reachable(self.settings) if self.settings.bigdata_kafka_enabled else False
+        if reachable:
+            self.start()
         with self._lock:
             latest = dict(self._latest)
             recent = list(self._recent)
@@ -80,6 +106,10 @@ class StreamProcessor:
             return
         if self._thread and self._thread.is_alive():
             return
+        now = time.monotonic()
+        if now < self._start_after:
+            return
+        self._start_after = now + 10
         if not kafka_reachable(self.settings):
             logger.info("Kafka enabled but not reachable; stream processor not started")
             return

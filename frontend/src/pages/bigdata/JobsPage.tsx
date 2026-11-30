@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Panel } from "../../components/dashboard/DashboardCard";
 import { useBigData } from "../../hooks/useBigData";
@@ -12,6 +12,8 @@ export function BigDataJobsPage() {
   const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState(0);
   const [uploading, setUploading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [dataset, setDataset] = useState<BigDataDataset | null>(null);
   const [engine, setEngine] = useState<EngineChoice>("auto");
   const [partition, setPartition] = useState("");
@@ -23,20 +25,37 @@ export function BigDataJobsPage() {
 
   const limits = status?.limits;
 
-  async function onUpload() {
-    if (!file) return;
+  function openPicker() {
+    inputRef.current?.click();
+  }
+
+  async function onUpload(target?: File) {
+    const chosen = target ?? file;
+    if (!chosen) {
+      openPicker();
+      return;
+    }
+    setFile(chosen);
     setUploading(true);
     setError(null);
     setProgress(0);
+    setDataset(null);
     try {
-      const ds = await bigdataApi.upload(file, setProgress);
+      const ds = await bigdataApi.upload(chosen, setProgress);
       setDataset(ds);
-      await refresh();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Upload failed");
     } finally {
       setUploading(false);
     }
+    void refresh();
+  }
+
+  function onPicked(list: FileList | null) {
+    const chosen = list?.[0] ?? null;
+    if (inputRef.current) inputRef.current.value = "";
+    if (!chosen) return;
+    void onUpload(chosen);
   }
 
   async function onProcess() {
@@ -52,12 +71,12 @@ export function BigDataJobsPage() {
         run_ai_summary: runAi,
       });
       setSelected(job);
-      await refresh();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Failed to start job");
     } finally {
       setBusy(false);
     }
+    void refresh();
   }
 
   useEffect(() => {
@@ -79,17 +98,40 @@ export function BigDataJobsPage() {
           <p className="mt-1 text-xs text-slate-500">
             CSV, Excel or Parquet. Max {limits?.max_upload_mb ?? "—"} MB. Files are staged on disk (not kept in RAM only).
           </p>
-          <input
-            type="file"
-            accept=".csv,.xlsx,.xls,.parquet"
-            className="mt-3 block w-full text-sm"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          />
+          <label
+            onDragOver={(e) => {
+              e.preventDefault();
+              if (!uploading) setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragging(false);
+              if (!uploading) onPicked(e.dataTransfer.files);
+            }}
+            className={`mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed px-4 py-6 text-center ${
+              dragging ? "border-brand-500 bg-brand-50" : "border-slate-300 bg-slate-50 hover:border-brand-400"
+            } ${uploading ? "pointer-events-none opacity-70" : ""}`}
+          >
+            <span className="text-sm font-semibold text-slate-800">
+              {file ? file.name : "Drop a CSV, Excel or Parquet file, or browse"}
+            </span>
+            <span className="text-xs text-slate-500">.csv, .xlsx, .xls, .parquet</span>
+            <input
+              ref={inputRef}
+              type="file"
+              accept=".csv,.xlsx,.xls,.parquet"
+              className="sr-only"
+              aria-label="Choose a dataset file"
+              disabled={uploading}
+              onChange={(e) => onPicked(e.target.files)}
+            />
+          </label>
           {uploading ? (
             <div className="mt-3 text-sm text-slate-600">Uploading… {Math.round(progress * 100)}%</div>
           ) : (
-            <Button className="mt-3" disabled={!file} onClick={() => void onUpload()}>
-              Upload
+            <Button type="button" className="mt-3" onClick={() => (file ? void onUpload() : openPicker())}>
+              {file ? "Upload again" : "Choose a file"}
             </Button>
           )}
           {dataset ? (

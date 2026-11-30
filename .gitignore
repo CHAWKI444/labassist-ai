@@ -9,6 +9,12 @@ __pycache__/
 .venv/
 .pytest_cache/
 backend/data/
+tools/jdk-*/
+tools/kafka/
+tools/hadoop/
+tools/*.zip
+tools/*.tgz
+tools/*.tar.gz
 
 # Node
 node_modules/

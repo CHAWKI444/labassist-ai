@@ -73,8 +73,8 @@ class Settings(BaseSettings):
     bigdata_max_columns: int = 500
     bigdata_spark_row_threshold: int = 50_000
     bigdata_spark_enabled: bool = True
-    bigdata_spark_master: str = "local[2]"
-    bigdata_spark_driver_memory: str = "2g"
+    bigdata_spark_master: str = "local[1]"
+    bigdata_spark_driver_memory: str = "512m"
     bigdata_spark_max_result_mb: int = 256
     bigdata_job_timeout_seconds: int = 600
     bigdata_pandas_fallback_max_rows: int = 200_000

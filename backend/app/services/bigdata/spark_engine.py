@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +19,108 @@ _spark_checked = False
 _spark_available = False
 _spark_error: str | None = None
 
+# Spark 3.5 works reliably on Java 11/17/21; Java 25 often breaks the JVM launch.
+_PREFERRED_JAVA = (17, 21, 11)
+
+
+def _java_major(java_home: Path) -> int | None:
+    version_file = java_home / "release"
+    if version_file.exists():
+        text = version_file.read_text(encoding="utf-8", errors="ignore")
+        match = re.search(r'JAVA_VERSION="(\d+)', text)
+        if match:
+            return int(match.group(1))
+    # Folder names like jdk-17.0.13+11
+    match = re.search(r"(\d+)", java_home.name)
+    return int(match.group(1)) if match else None
+
+
+def _configure_runtime_env(repo_tools: Path) -> None:
+    """Reduce native-library RAM pressure and wire Hadoop winutils on Windows."""
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    os.environ.setdefault("MKL_NUM_THREADS", "1")
+    os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+    os.environ.setdefault("PYSPARK_PIN_THREAD", "true")
+
+    hadoop_home = repo_tools / "hadoop"
+    winutils = hadoop_home / "bin" / "winutils.exe"
+    if winutils.exists():
+        os.environ["HADOOP_HOME"] = str(hadoop_home)
+        bin_dir = str(hadoop_home / "bin")
+        path_env = os.environ.get("PATH", "")
+        if bin_dir not in path_env.split(os.pathsep):
+            os.environ["PATH"] = bin_dir + os.pathsep + path_env
+
+
+def ensure_java_home() -> str | None:
+    """Pick a Spark-compatible JDK and export JAVA_HOME / PATH when needed."""
+    current = os.environ.get("JAVA_HOME", "").strip()
+    candidates: list[Path] = []
+
+    repo_tools = Path(__file__).resolve().parents[4] / "tools"
+    _configure_runtime_env(repo_tools)
+    for child in sorted(repo_tools.glob("jdk*")):
+        if (child / "bin" / "java.exe").exists() or (child / "bin" / "java").exists():
+            candidates.append(child)
+
+    for base in (
+        Path(r"C:\Program Files\Microsoft"),
+        Path(r"C:\Program Files\Eclipse Adoptium"),
+        Path(r"C:\Program Files\Java"),
+        Path(r"C:\Program Files\Amazon Corretto"),
+    ):
+        if not base.exists():
+            continue
+        for child in base.iterdir():
+            if not child.is_dir():
+                continue
+            if (child / "bin" / "java.exe").exists():
+                candidates.append(child)
+
+    if current:
+        cur_path = Path(current)
+        if (cur_path / "bin" / "java.exe").exists() or (cur_path / "bin" / "java").exists():
+            major = _java_major(cur_path)
+            if major in _PREFERRED_JAVA:
+                return current
+            # Keep looking for a better match; fall back to current later.
+
+    ranked: list[tuple[int, Path]] = []
+    for path in candidates:
+        major = _java_major(path)
+        if major in _PREFERRED_JAVA:
+            # Prefer 17, then 21, then 11
+            ranked.append((_PREFERRED_JAVA.index(major), path))
+    if ranked:
+        ranked.sort(key=lambda item: item[0])
+        chosen = ranked[0][1]
+        os.environ["JAVA_HOME"] = str(chosen)
+        bin_dir = str(chosen / "bin")
+        path_env = os.environ.get("PATH", "")
+        if bin_dir not in path_env.split(os.pathsep):
+            os.environ["PATH"] = bin_dir + os.pathsep + path_env
+        logger.info("Using JAVA_HOME=%s for Spark", chosen)
+        return str(chosen)
+
+    if current:
+        return current
+    return None
+
+
+def reset_spark_probe() -> None:
+    """Clear cached availability (useful after installing JDK / pyspark)."""
+    global _spark_checked, _spark_available, _spark_error, _spark_session
+    _spark_checked = False
+    _spark_available = False
+    _spark_error = None
+    if _spark_session is not None:
+        try:
+            _spark_session.stop()
+        except Exception:  # noqa: BLE001
+            pass
+        _spark_session = None
+
 
 def spark_availability(settings: Settings) -> tuple[bool, str | None]:
     """Return (available, error_message). Caches the probe result."""
@@ -26,6 +130,11 @@ def spark_availability(settings: Settings) -> tuple[bool, str | None]:
     if _spark_checked:
         return _spark_available, _spark_error
     _spark_checked = True
+    java_home = ensure_java_home()
+    if not java_home:
+        _spark_available = False
+        _spark_error = "JAVA_HOME not set and no JDK 17/21 found. Run scripts/setup-bigdata.ps1"
+        return _spark_available, _spark_error
     try:
         import pyspark  # noqa: F401
         from pyspark.sql import SparkSession
@@ -34,9 +143,13 @@ def spark_availability(settings: Settings) -> tuple[bool, str | None]:
             SparkSession.builder.master(settings.bigdata_spark_master)
             .appName("LabAssistBigDataProbe")
             .config("spark.driver.memory", settings.bigdata_spark_driver_memory)
-            .config("spark.sql.shuffle.partitions", "4")
+            .config("spark.executor.memory", settings.bigdata_spark_driver_memory)
+            .config("spark.sql.shuffle.partitions", "2")
+            .config("spark.default.parallelism", "2")
             .config("spark.ui.enabled", "false")
             .config("spark.driver.host", "127.0.0.1")
+            .config("spark.driver.bindAddress", "127.0.0.1")
+            .config("spark.python.worker.reuse", "true")
             .getOrCreate()
         )
         spark.range(1).count()
@@ -52,6 +165,7 @@ def spark_availability(settings: Settings) -> tuple[bool, str | None]:
 
 def get_spark(settings: Settings):
     global _spark_session
+    ensure_java_home()
     ok, err = spark_availability(settings)
     if not ok:
         raise BigDataError(f"Spark is not available ({err}).")
@@ -63,9 +177,13 @@ def get_spark(settings: Settings):
         SparkSession.builder.master(settings.bigdata_spark_master)
         .appName("LabAssistBigData")
         .config("spark.driver.memory", settings.bigdata_spark_driver_memory)
-        .config("spark.sql.shuffle.partitions", "4")
+        .config("spark.executor.memory", settings.bigdata_spark_driver_memory)
+        .config("spark.sql.shuffle.partitions", "2")
+        .config("spark.default.parallelism", "2")
         .config("spark.ui.enabled", "false")
         .config("spark.driver.host", "127.0.0.1")
+        .config("spark.driver.bindAddress", "127.0.0.1")
+        .config("spark.python.worker.reuse", "true")
         .getOrCreate()
     )
     _spark_session.sparkContext.setLogLevel("ERROR")

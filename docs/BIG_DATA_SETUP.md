@@ -12,10 +12,34 @@ alembic upgrade head
 
 Copy any new `BIGDATA_*` variables from `.env.example` into your `.env`. Defaults keep Big Data **enabled** with Spark preferred when available and Kafka **disabled**.
 
-## 2. Optional Spark (local)
+## 2. Spark + Kafka on Windows (recommended one-shot)
 
-1. Install a **JDK 17+** and set `JAVA_HOME` (example: `C:\Program Files\Java\jdk-17`).
-2. Install Python packages into the same venv:
+Spark and Kafka failed previously for three concrete reasons:
+
+1. **Packages missing** — `pyspark`, `pyarrow`, `kafka-python` were not installed in the venv.
+2. **Wrong / missing JDK** — system Java 25 is too new for Spark 3.5; Spark needs **JDK 17** (or 11/21) via `JAVA_HOME`.
+3. **No Kafka broker** — `BIGDATA_KAFKA_ENABLED` was false and nothing listened on port `9092` (Docker is not required).
+
+From the repo root:
+
+```powershell
+# 1) Install PySpark/pyarrow/kafka-python + portable JDK 17 under tools/jdk-17
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-bigdata.ps1
+
+# 2) Start a local Kafka KRaft broker on 127.0.0.1:9092 (needs Git Bash)
+powershell -ExecutionPolicy Bypass -File .\scripts\start-kafka.ps1
+
+# 3) Enable flags in .env (already documented in .env.example)
+# BIGDATA_SPARK_ENABLED=true
+# BIGDATA_KAFKA_ENABLED=true
+# BIGDATA_SPARK_DRIVER_MEMORY=512m   # keep low if Kafka also runs on 16 GB RAM
+
+# 4) Restart the backend, then check:
+# GET http://127.0.0.1:8000/api/bigdata/status
+# → spark_available: true, kafka_reachable: true
+```
+
+Manual package install only:
 
 ```powershell
 cd backend
@@ -23,39 +47,25 @@ cd backend
 pip install -r requirements-bigdata.txt
 ```
 
-3. Keep memory modest on 16 GB machines:
-
-```env
-BIGDATA_SPARK_ENABLED=true
-BIGDATA_SPARK_MASTER=local[2]
-BIGDATA_SPARK_DRIVER_MEMORY=2g
-BIGDATA_SPARK_ROW_THRESHOLD=50000
-```
-
-4. Restart the backend. `GET /api/bigdata/status` should show `spark_available: true`.
-
-If Java/PySpark is missing, the API still works: large jobs fall back to capped Pandas and surface a warning.
-
-## 3. Optional Kafka
-
-1. Run Apache Kafka (or Redpanda) locally so brokers listen on `127.0.0.1:9092`.
-2. Create topic `labassist.lab.events` (or change `BIGDATA_KAFKA_TOPIC`).
-3. Configure:
-
-```env
-BIGDATA_KAFKA_ENABLED=true
-BIGDATA_KAFKA_BROKERS=127.0.0.1:9092
-BIGDATA_KAFKA_TOPIC=labassist.lab.events
-```
-
-4. Restart the backend (consumer starts automatically when brokers are reachable).
-5. Demo producer:
+Demo Kafka producer:
 
 ```powershell
 cd backend
 .\.venv\Scripts\Activate.ps1
 python -m app.services.bigdata.demo_producer --rate 20 --seconds 60
 ```
+
+Stop Kafka later:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-kafka.ps1 -Stop
+```
+
+Notes:
+
+- `lancer.ps1` auto-sets `JAVA_HOME` to `tools\jdk-17` when present.
+- On Windows, `tools/hadoop/bin/winutils.exe` is used when present (`HADOOP_HOME` set by `lancer.ps1`).
+- On 16 GB RAM keep `BIGDATA_SPARK_DRIVER_MEMORY=512m` and Kafka heap at 512M while both run.
 
 ## 4. Sample datasets
 

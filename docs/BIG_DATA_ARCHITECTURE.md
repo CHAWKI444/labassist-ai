@@ -31,8 +31,13 @@ FastAPI /api/bigdata
     │              ├── ParquetStore
     │              └── NLP + optional Ollama summary
     ├── PostgreSQL (datasets, jobs, stream metrics)
-    └── StreamProcessor ← Kafka (optional) ← demo_producer
+    └── StreamProcessor ← Kafka (optional) ← kafka_publisher (after job)
+                                         ← demo_producer (manual)
 ```
+
+After a completed job, `kafka_publisher` pushes up to 2500 dataset rows to
+`labassist.lab.events` so the Streaming UI updates without a separate producer.
+See the French detailed report: [RAPPORT_BIG_DATA_KAFKA.md](RAPPORT_BIG_DATA_KAFKA.md).
 
 ## Engine selection
 

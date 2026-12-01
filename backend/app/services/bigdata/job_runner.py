@@ -16,6 +16,7 @@ from app.core.config import Settings
 from app.models.base import utcnow
 from app.models.bigdata import BigDataDataset, BigDataJob, JobStatus
 from app.services.bigdata.engine_router import run_analysis
+from app.services.bigdata.kafka_publisher import publish_dataset_events
 from app.services.bigdata.nlp import analyze_text_columns, summarize_quality
 from app.services.bigdata.parquet_store import ParquetStore
 from app.services.bigdata.security import BigDataError, resolve_under
@@ -181,6 +182,21 @@ class JobRunner:
                 logger.exception("AI summary failed for job %s", job_id_val)
                 ai_summary = "AI summary unavailable."
 
+        # Feed Kafka so the Streaming page updates when a dataset is processed.
+        stream_events = 0
+        try:
+            stream_events = publish_dataset_events(
+                self.settings,
+                path,
+                file_type,
+                job_id=job_id_val,
+            )
+            if stream_events:
+                result.warnings.append(f"Published {stream_events} rows to Kafka streaming topic.")
+        except Exception:  # noqa: BLE001
+            logger.exception("Kafka publish skipped for job %s", job_id_val)
+            result.warnings.append("Kafka streaming publish failed (job still completed).")
+
         with self.sessions() as db:
             job = db.get(BigDataJob, job_id_val)
             if job is None:
@@ -197,7 +213,7 @@ class JobRunner:
             job.duplicate_rows = result.duplicate_rows
             job.anomaly_count = result.anomaly_count
             job.parquet_relpath = parquet_rel
-            job.results = result.results
+            job.results = {**(result.results or {}), "kafka_events_published": stream_events}
             job.nlp_summary = nlp_summary
             job.ai_summary = ai_summary
             job.finished_at = utcnow()

@@ -32,7 +32,7 @@ Spark and Kafka are **not** required for the automated suite.
 | 3 | Excel | Upload any small `.xlsx` | Completed via Pandas |
 | 4–6 | Missing / duplicates / outliers | Inspect job quality + anomaly sections | Counts &gt; 0 on sample files |
 | 7 | Parquet | Completed job → Download Parquet ZIP | ZIP with `.parquet` parts |
-| 8 | Kafka | Enable Kafka, run `demo_producer` | Streaming page shows EPS &gt; 0 |
+| 8 | Kafka | Enable Kafka + broker; Upload & process a CSV **or** run `demo_producer` | Streaming page shows EPS &gt; 0; job warning `Published N rows to Kafka…` |
 | 9 | Dashboard | Overview tab after jobs | KPIs match completed jobs |
 | 10 | API validation | Upload `.exe` / oversized file | 422 / 413 |
 | 11 | Degraded mode | No Spark, Kafka disabled | Status flags false; app + LabVision OK |

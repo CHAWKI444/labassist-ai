@@ -49,7 +49,8 @@ export function BigDataStreamingPage() {
       ) : (
         <Notice tone="success">
           Consumer {streaming?.active ? "is active" : "is idle"} on topic{" "}
-          <strong>{streaming?.topic ?? status?.kafka_topic}</strong>.
+          <strong>{streaming?.topic ?? status?.kafka_topic}</strong>. Process a dataset on{" "}
+          <strong>Upload &amp; process</strong> to publish rows here (or run the demo producer).
         </Notice>
       )}
 

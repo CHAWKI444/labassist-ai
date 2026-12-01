@@ -89,6 +89,13 @@ class StreamProcessor:
         with self._lock:
             latest = dict(self._latest)
             recent = list(self._recent)
+        # Prefer the most recent non-empty window so the UI does not flash back to 0
+        # between upload bursts (empty follow-up windows are normal).
+        if not latest.get("events"):
+            for row in recent:
+                if row.get("events"):
+                    latest = dict(row)
+                    break
         return {
             "enabled": self.settings.bigdata_kafka_enabled,
             "reachable": reachable,
@@ -146,7 +153,11 @@ class StreamProcessor:
 
         self._active = True
         window_seconds = max(5, self.settings.bigdata_stream_window_seconds)
+        # Push live counters to the API every few seconds so the UI is not stuck at 0
+        # until the full window closes (default 60s).
+        live_every = min(5.0, float(window_seconds))
         window_start = time.time()
+        last_live = window_start
         events = anomalies = invalid = 0
         values: list[float] = []
 
@@ -165,23 +176,32 @@ class StreamProcessor:
                         else:
                             num = float(val)
                             values.append(num)
-                            # Simple real-time anomaly: outside 2..30 for glucose-like demo
-                            if num < 2 or num > 30:
+                            if _is_anomaly(payload, num):
                                 anomalies += 1
                     except (TypeError, ValueError, json.JSONDecodeError):
                         invalid += 1
 
-                    if time.time() - window_start >= window_seconds:
+                    now = time.time()
+                    if now - last_live >= live_every:
+                        self._set_live(window_start, now - window_start, events, anomalies, invalid, values)
+                        last_live = now
+                    if now - window_start >= window_seconds:
                         self._flush_window(window_start, window_seconds, events, anomalies, invalid, values)
                         window_start = time.time()
+                        last_live = window_start
                         events = anomalies = invalid = 0
                         values = []
                     if self._stop.is_set():
                         break
                 if not polled:
-                    if time.time() - window_start >= window_seconds:
+                    now = time.time()
+                    if events and now - last_live >= live_every:
+                        self._set_live(window_start, now - window_start, events, anomalies, invalid, values)
+                        last_live = now
+                    if now - window_start >= window_seconds:
                         self._flush_window(window_start, window_seconds, events, anomalies, invalid, values)
                         window_start = time.time()
+                        last_live = window_start
                         events = anomalies = invalid = 0
                         values = []
                     time.sleep(0.2)
@@ -191,6 +211,37 @@ class StreamProcessor:
                 consumer.close()
             except Exception:  # noqa: BLE001
                 pass
+
+    def _set_live(
+        self,
+        window_start: float,
+        elapsed: float,
+        events: int,
+        anomalies: int,
+        invalid: int,
+        values: list[float],
+    ) -> None:
+        """Update in-memory metrics mid-window (no DB write)."""
+        elapsed = max(1.0, elapsed)
+        stats = {
+            "mean": round(sum(values) / len(values), 4) if values else None,
+            "min": min(values) if values else None,
+            "max": max(values) if values else None,
+            "count": len(values),
+        }
+        started = datetime.fromtimestamp(window_start, tz=timezone.utc)
+        row = {
+            "window_start": started.isoformat(),
+            "window_seconds": int(round(elapsed)),
+            "events": events,
+            "events_per_second": round(events / elapsed, 3),
+            "anomaly_count": anomalies,
+            "invalid_count": invalid,
+            "stats": stats,
+            "partial": True,
+        }
+        with self._lock:
+            self._latest = row
 
     def _flush_window(
         self,
@@ -217,6 +268,7 @@ class StreamProcessor:
             "anomaly_count": anomalies,
             "invalid_count": invalid,
             "stats": stats,
+            "partial": False,
         }
         with self._lock:
             self._latest = row
@@ -238,3 +290,19 @@ class StreamProcessor:
                 db.commit()
         except Exception:  # noqa: BLE001
             logger.exception("Failed to persist stream metrics")
+
+
+def _is_anomaly(payload: dict[str, Any], num: float) -> bool:
+    """Heuristic anomaly bands by analyte (lab demo ranges)."""
+    analyte = str(payload.get("analyte") or "").lower()
+    if "glucose" in analyte:
+        return num < 2 or num > 15
+    if "creatinine" in analyte:
+        return num < 30 or num > 200
+    if "sodium" in analyte:
+        return num < 120 or num > 160
+    if "potassium" in analyte:
+        return num < 2.5 or num > 6.5
+    # Generic fallback for unknown numeric series
+    return num < 2 or num > 30
+

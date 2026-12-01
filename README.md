@@ -40,6 +40,7 @@ et module d'analyse de la qualité des données **LabVision AI** — dans une se
 | 📚 **Trois mécanismes de connaissance** | RAG (documents), CAG (connaissances approuvées) et MAG (mémoire utilisateur), coordonnés par un orchestrateur |
 | 🛡️ **Garde-fous médicaux** | Refus de diagnostic, sources citées, signalement des contradictions et des contenus périmés |
 | 📊 **LabVision AI** | Contrôle qualité et détection d'anomalies (IQR, Z-score, Isolation Forest, séries temporelles) sur CSV/Excel |
+| 📦 **Big Data** | Analyse de gros CSV (Pandas / Spark local), export Parquet, streaming **Kafka** optionnel |
 | 👥 **Multi-rôles** | Patient, personnel de laboratoire et administrateur, avec isolation stricte des données |
 | 🌍 **Multilingue** | Français, anglais et arabe (interface RTL) |
 
@@ -53,9 +54,15 @@ git clone https://github.com/CHAWKI444/labassist-ai.git
 cd labassist-ai
 Copy-Item .env.example .env          # puis renseigner SECRET_KEY, DATABASE_URL, ADMIN_* et DEMO_USER_PASSWORD
 
+# Ollama (chat + embeddings)
+ollama serve                         # si pas déjà démarré
 ollama pull mistral; ollama pull bge-m3
 
-# Backend (terminal 1)
+# Option A — lanceur unique (backend + frontend)
+.\lancer.bat
+# ou : powershell -ExecutionPolicy Bypass -File .\lancer.ps1 -PremiereFois
+
+# Option B — manuel
 cd backend
 py -3.11 -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
@@ -63,12 +70,21 @@ alembic upgrade head
 python -m app.scripts.seed --demo --sample-docs
 uvicorn app.main:app --reload --port 8000
 
-# Frontend (terminal 2)
-cd frontend
+cd ..\frontend
 npm install
 npm run dev                          # http://localhost:5173
 ```
 
+**Big Data / Kafka (optionnel, Windows) :**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-bigdata.ps1   # JDK 17 + deps
+powershell -ExecutionPolicy Bypass -File .\scripts\start-kafka.ps1     # broker 127.0.0.1:9092
+# Dans .env : BIGDATA_ENABLED=true, BIGDATA_SPARK_ENABLED=true, BIGDATA_KAFKA_ENABLED=true
+# Puis relancer le backend. UI : Laboratory → Big Data
+```
+
+Rapport détaillé : [docs/RAPPORT_BIG_DATA_KAFKA.md](docs/RAPPORT_BIG_DATA_KAFKA.md).
 ---
 
 ## Sommaire
@@ -108,6 +124,10 @@ Le module **LabVision AI** complète l'assistant : il analyse des jeux de donné
 de qualité et les valeurs statistiquement inhabituelles, les visualise et produit des rapports — sans jamais modifier
 les mesures d'origine.
 
+Le module **Big Data** (frère de LabVision) traite des fichiers plus volumineux via des jobs asynchrones
+(**Pandas** ou **Spark local**), exporte en **Parquet**, et peut publier les lignes vers **Kafka** pour la page
+Streaming — sans cluster Hadoop.
+
 L'ensemble fonctionne **en local** (modèle de langage via Ollama), sans Docker, sur un poste Windows.
 
 ---
@@ -143,6 +163,12 @@ L'ensemble fonctionne **en local** (modèle de langage via Ollama), sans Docker,
   Isolation Forest, séries temporelles), explorateur de résultats avec revue humaine, graphiques Recharts, rapports PDF/CSV
   et historique. Voir la [section 10](#10-labvision-ai--qualité-des-données-et-détection-danomalies).
 
+### Big Data — gros volumes, Parquet et Kafka
+- Upload CSV / Excel / Parquet (staging disque), jobs asynchrones, routage **auto** Pandas ↔ Spark (`local[1]`, ~512 Mo).
+- Score de qualité, manquants, doublons, anomalies ; export **Parquet** ; historique et overview.
+- **Kafka** optionnel : après un job réussi, les lignes sont publiées sur `labassist.lab.events` ; la page
+  **Streaming** affiche EPS, volume et anomalies. Voir [docs/RAPPORT_BIG_DATA_KAFKA.md](docs/RAPPORT_BIG_DATA_KAFKA.md).
+
 ---
 
 ## 3. Architecture
@@ -156,8 +182,11 @@ flowchart LR
     ORCH --> MAG["MagService<br/>mémoire par utilisateur"]
     ORCH --> LLM["Ollama<br/>(mistral, bge-m3)"]
     API --> LV["LabVision<br/>Pandas, scikit-learn"]
+    API --> BD["Big Data<br/>Pandas / Spark / Parquet"]
+    BD --> KFK["Kafka<br/>labassist.lab.events"]
     API --> DB[("PostgreSQL")]
     LV --> DB
+    BD --> DB
 ```
 
 Le détail du flux d'une requête, des modes, des règles de sécurité, de la distinction entre réutilisation applicative du
@@ -186,12 +215,18 @@ labassist-ai/
 │   │   │   ├── cag/             Contexte préparé, versionnage, invalidation, budget de jetons
 │   │   │   ├── mag/             Capture des mémoires, filtre de données sensibles, rétention
 │   │   │   ├── orchestration/   Planification des sources, prompts, orchestrateur
-│   │   │   └── labvision/       Parsing, profilage, qualité, anomalies, graphiques, rapports
+│   │   │   ├── labvision/       Parsing, profilage, qualité, anomalies, graphiques, rapports
+│   │   │   └── bigdata/         Jobs Pandas/Spark, Parquet, Kafka publisher + consumer
 │   │   ├── scripts/seed.py      Création de l'administrateur et des données de démonstration
 │   │   └── tests/               Suite pytest
 │   └── alembic/                 Migrations de base de données
+├── scripts/
+│   ├── setup-bigdata.ps1        JDK 17 portable + deps Spark/Kafka
+│   └── start-kafka.ps1          Broker Kafka KRaft local (port 9092)
+├── lancer.bat / lancer.ps1      Démarrage backend + frontend
 ├── docs/
 │   ├── architecture.md          Notes d'architecture
+│   ├── RAPPORT_BIG_DATA_KAFKA.md Rapport détaillé Big Data + Kafka (FR)
 │   ├── sample-documents/        Documents fictifs (RAG)
 │   └── sample-datasets/         Jeu de données fictif (LabVision)
 └── .env.example                 Modèle de configuration
@@ -388,7 +423,14 @@ sont documentées dans [.env.example](.env.example).
 
 ## 8. Démarrage et comptes de démonstration
 
-**Terminal 1 — backend**
+**Option recommandée — lanceur**
+
+```powershell
+.\lancer.bat
+# Première fois (comptes démo) : powershell -ExecutionPolicy Bypass -File .\lancer.ps1 -PremiereFois
+```
+
+**Manuel — terminal 1 (backend)**
 
 ```powershell
 cd backend
@@ -396,36 +438,47 @@ cd backend
 uvicorn app.main:app --reload --port 8000
 ```
 
-**Terminal 2 — frontend**
+**Manuel — terminal 2 (frontend)**
 
 ```powershell
 cd frontend
 npm run dev
 ```
 
+**Ollama + Kafka (recommandé pour chat RAG et Big Data Streaming)**
+
+```powershell
+ollama serve
+powershell -ExecutionPolicy Bypass -File .\scripts\start-kafka.ps1
+```
+
 | Service | URL |
 |---------|-----|
 | Application | <http://localhost:5173> |
-| État du système | <http://127.0.0.1:8000/api/health> (doit indiquer `database.ok: true` et `ollama.reachable: true`) |
+| État du système | <http://127.0.0.1:8000/api/health> (`database.ok` + `ollama.reachable`) |
+| Big Data status | <http://127.0.0.1:8000/api/bigdata/status> (staff) — `kafka_reachable`, `spark_available` |
 | Documentation interactive de l'API | <http://127.0.0.1:8000/docs> |
 
 Le serveur Vite redirige `/api` vers `http://127.0.0.1:8000` (modifiable avec `VITE_BACKEND_URL`).
 
-Comptes créés par `seed --demo` (fictifs) :
+Comptes créés par `seed --demo` (fictifs) — mots de passe lus depuis `.env` :
 
 | E-mail | Rôle | Mot de passe |
 |--------|------|--------------|
-| valeur de `ADMIN_EMAIL` | administrateur | `ADMIN_PASSWORD` |
+| `admin@labassist.local` (ou `ADMIN_EMAIL`) | administrateur | `ADMIN_PASSWORD` |
 | `staff@labassist.local` | personnel de laboratoire | `DEMO_USER_PASSWORD` |
 | `patient@labassist.local` | patient | `DEMO_USER_PASSWORD` |
 
+> Big Data est réservé au **personnel** et aux **administrateurs**. Après *Upload & process*, la page
+> **Streaming** doit afficher des événements si Kafka est démarré (`BIGDATA_KAFKA_ENABLED=true`).
+
 ### Droits par rôle
 
-| Rôle | Chat | Mémoire | Documents | Connaissances | Approbation | Utilisateurs / métriques | LabVision AI |
-|------|------|---------|-----------|---------------|-------------|--------------------------|--------------|
-| Patient | ✓ (sources publiques) | ✓ | – | – | – | – | – |
-| Personnel | ✓ (publiques + internes) | ✓ | ✓ | ✓ (brouillons) | – | – | ✓ |
-| Administrateur | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Rôle | Chat | Mémoire | Documents | Connaissances | Approbation | Utilisateurs / métriques | LabVision AI | Big Data |
+|------|------|---------|-----------|---------------|-------------|--------------------------|--------------|----------|
+| Patient | ✓ (sources publiques) | ✓ | – | – | – | – | – | – |
+| Personnel | ✓ (publiques + internes) | ✓ | ✓ | ✓ (brouillons) | – | – | ✓ | ✓ |
+| Administrateur | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ---
 
@@ -736,6 +789,10 @@ passe robuste, `EMAIL_BACKEND=smtp` et placez l'API derrière un reverse proxy H
 | La santé indique `database: OperationalError` | PostgreSQL arrêté ou `DATABASE_URL` incorrecte |
 | `Cannot reach Ollama` dans le chat | Lancer `ollama serve` ; vérifier `OLLAMA_BASE_URL` |
 | Documents bloqués en `failed` (« Ollama embedding failed (HTTP 404) ») | `ollama pull bge-m3`, puis *Re-index* |
+| Embedding `unable to allocate CPU buffer` / panic Ollama | Manque de RAM : fermer Spark/Kafka ou onglets, utiliser `phi3:mini`, réessayer *Re-index* |
+| Big Data Streaming à 0 alors que « KAFKA CONNECTED » | Démarrer `scripts/start-kafka.ps1`, puis **Start processing** sur un CSV (publication auto vers le topic) |
+| `kafka_reachable: false` | Port 9092 fermé : relancer Kafka ; vérifier `BIGDATA_KAFKA_ENABLED=true` et `BIGDATA_KAFKA_BROKERS` |
+| `DATABASE_URL` / Postgres | Par défaut le projet attend PostgreSQL ; adapter le port (`5432` ou `5433`) dans `.env` |
 | Un PDF scanné échoue | Seuls les PDF contenant du texte sont pris en charge (pas d'OCR) |
 | Réponses très lentes, mémoire insuffisante ou « Ollama timed out » | Utiliser un modèle plus léger (`OLLAMA_MODEL=phi3:mini`), réduire `OLLAMA_NUM_CTX`, fermer d'autres applications |
 | Les routes `/api/labvision` renvoient `404` ou `ModuleNotFoundError: pandas` | Le backend a été lancé avec le Python du système : activer `.venv`, `pip install -r requirements-dev.txt`, `alembic upgrade head`, puis relancer |
@@ -767,6 +824,7 @@ passe robuste, `EMAIL_BACKEND=smtp` et placez l'API derrière un reverse proxy H
 - [docs/BIG_DATA_ARCHITECTURE.md](docs/BIG_DATA_ARCHITECTURE.md) — module Big Data (Pandas / Spark / Parquet / Kafka).
 - [docs/BIG_DATA_SETUP.md](docs/BIG_DATA_SETUP.md) — installation optionnelle Spark/Kafka sur Windows.
 - [docs/BIG_DATA_TESTING.md](docs/BIG_DATA_TESTING.md) — scénarios de test Big Data.
+- [docs/RAPPORT_BIG_DATA_KAFKA.md](docs/RAPPORT_BIG_DATA_KAFKA.md) — **rapport détaillé FR** Big Data + Kafka (architecture, flux upload→stream, API, tests).
 - [.env.example](.env.example) — liste commentée de toutes les variables de configuration.
 - Documentation interactive de l'API : <http://127.0.0.1:8000/docs> (backend démarré).
 
